@@ -256,11 +256,18 @@ All these functions have their own help, you can access to it using ? symbol bef
 
 
 
-hist(edades, col="skyblue", main="El Histograma Azul", ylab="Personas")
+`hist(Sold, col="skyblue", main="Blue Histogram", ylab="Sold Fruits")`
+
+![](https://cloud.githubusercontent.com/assets/6867095/7544792/35ab2ae8-f585-11e4-9949-eab8addc92b1.png)
+
+
+There are different ways to 
 
 Hay muchas maneras de guardar estas imágenes. Por ejemplo, para guardar la última en un archivo PDF hacemos lo siguiente:
 
 pdf("histograma.pdf")
+
+
 
 hist(edades, col="skyblue", main="El Histograma Azul", ylab="Personas")
 
