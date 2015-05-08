@@ -20,13 +20,13 @@ Visualización
 
 | Day        | Module           | Code|
 | ------------- |--------------| ------|
-| Monday      | Whats a computer (Lo de la presentacion) | Getting Started in R  |
-| Tuesday      | R back to Basis (Tipos de datos)      |  Basic work on R  |
+| Monday      | Whats a computer (Lo de la presentacion) | [Getting Started in R](https://github.com/fibonaccio/R-Bioconductor/wiki/Tuesday/_edit)  |
+| Tuesday      | R back to Basis (Tipos de datos)      |    |
 | Wendnesday |   R Bioconductor    |  DNA Analysis |
 | Thursday | Sequencing   |  Working on genomics |
 | Friday | Transcriptomics    |   Differential Expression  |
 
-###
+###https://github.com/fibonaccio/R-Bioconductor/wiki/Basic-work-on-R
 
 LCG. J. Fabricio Lopez-Hernandez
 e-mail= fabricio.lo.hdz@gmail.com
@@ -37,6 +37,5 @@ R can be[downloaded](![](http://www.r-project.org/Rlogo.jpg)![](http://www.bioco
 
 # Current Version
 R version 3.2.0 (Full of Ingredients) has been released on 2015-04-16.
-
 
 
