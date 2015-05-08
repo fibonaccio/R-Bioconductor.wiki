@@ -6,120 +6,161 @@ R can run via Shell in Unix and Unix-like systems and in R
 
 ***
 
-When opening RDesktop it might look like this.
+When opening RDesktop it might look like this. It doesn't matter the Operative System used.
+
+![](https://cloud.githubusercontent.com/assets/6867095/7532044/1a0dd682-f517-11e4-95de-62248630378b.png)
+
+You can work by termianl in the lower panel or with an R script in the upper panel.
+ 
+During this course you can copy and paste the code on the Script.
+
+As is common we have to say hello world.
+
+`print("Hello world")`
+
+> [1] "Hello world"
+
+To get help in R of any function, we have to writte "?" before the name of the function. 
+
+`?print`
+
+Depending on the operative system the information could be displayed in the same or other window.
+
+So far we don't want to quit our session but to finish is necessary to write.
+
+`q()`
+
+or
+
+`quit()`
+
+When variables have been generated R always asks if you want to "Save workspace image?", this allows to save the data generated, this time we will say no.
+
+Open RStudio again and let's start to do some basic mathematical operation and asignation.
+
+R is among other thins a calculator. So, when needed is possible to do some basic operations:
+
+`1+1+2+3+5+8`
+
+> `[1] 20`
+
+Feel free to try others... 
+
+`8-13`
+
+`13*21`
+
+`34*34`
+
+`55/34 * sqrt(89)` 
+
+To keep one of these results, we have to assign it to an "object", Variables are for commands and functions (this could be considered technical). 
+
+We can name it as we want, but the name cannot start with a number. To do so we can use the symbol = (but also can be used <-).
+
+`x = 2+1`
+
+This one is not displayed because is saved in x.
+
+`Other_number = 55/34 * sqrt(89)`
+
+To see the content of this objects just type the name:
+
+`Other_number`
+
+> `[1] 15.26085`
+
+You can use this object whenever you want during the session. 
+
+You can do operations directly on the object
+
+`Other_number`
+
+> `[1] 30.5217`
+
+To erase object use the command.
+
+`rm(Other_number)`
+
+To create object with more than one element is necessary to use c()
+
+
+`Sold= c(1,1,2,3,5,8,13)`
+
+To see the numbers... you know what to do.
+
+`Sold`
+
+> `[1] 39 36 10  8  1  1 88`
+
+One of the main advantages of R is the recursive method to do operations on certain class of objects. For instance we can make an operation on the object multiple times with one single operation.
+
+`Sold+ 5`
+
+`Sold* 1.3`
+
+Beside functions, we can use R with functions. A function is a word followed by parenthesis. They must be open and closed or R will not detect when the function finishes or when the arguments are already typed.
+
+Let's try some functions.
+
+`sum(Sold)`
+
+`mean(Sold)`
+
+`max(Sold)`
+
+`min(Sold)`
+
+`ranges(Sold)`
+
+`unique(Sold)`
+
+Functions have arguments that have to be filled. If they are put in order, R will take it in the order showed in the help, in case of selecting a specific one it has to be named and assigned.
+
+`sort(Sold,decreasing=TRUE)`
+
+What are those functions doing?
+
+There is something intuitive with these functions right? 
+
+If you don't know the name of the function you can search for part of it with ??
+
+`??nique`
+
+What is the function for "standar deviation"?
+
+# Object and vectors
+
+So far we have used just numeric values. However, in R is easier to used other kind of data such as text which is denoted by "quotes". Also, we can save it in an object.
+
+Fruits=c("apple","banana","watermelon","pineapple","lemon","strawberry","orange")
+
+**Remember. A vector has to be done with c() and each element reparated by , **
+
+Sometimes, values are associated with features or names. To assign names there is a function called names().
+
+`names(Sold)= Fruits`
+
+Do you notice something different when observed the object Number.
+
+Yes, they are named with it's respective position. This is part of the natural recursivity of R.
+
+The object Sold is a vector. The vector has multiple elements with a given position. The first position starts with `[1]` some other programming languages start with `[0]`
+
+When we want to access to the first position of the vector we just type:
+
+`Sold[1]`
+
+> `apple`
+
+> `1`
+
+What is the fifht element?
+
+Please do not mention love. 
 
 
 
-iciar R, verán una ventana parecida a alguna de las siguientes. Sin importar que sistema operativo usen, la funcionalidad va a ser mas o menos la misma.
-
-   
-En esta terminal de R vamos a teclear los comandos tanto para R como Bioconductor.
-
-En esta página web, haremos uso de dos esquemas de colores para distinguir las instrucciones que podemos escribir o copiar/pegar en R de los resultados que aparecerán en la terminal de R. Las instrucciones que podemos escribir en R se indicarán así:
-
-print("Esta funcion simplemente imprime un texto a la pantalla")
-Copien y pegen el texto de arriba en su terminal, y R deberá regresarles algo así:
-
-[1] "Esta funcion simplemente imprime un texto a la pantalla"
-Para obtener ayuda en R de cualquier función, escribimos un signo de interrogación adelante del nombre de la función, por ejemplo:
-
-?print
-Dependiendo del sistema operativo que estén usando, la información de ayuda puede aparecer dentro de la misma terminal de R, o en una ventana aparte.
-
-Finalmente, para salirnos de R podemos cerrar la ventana, o escribir cualquiera de estas instrucciones:
-
-q()
-
-quit()
-Cuando R les pregunta que si quieren "Save workspace image?", por ahora digan que no.
-
-
-Operaciones matemáticas y asignaciones
-
-R es, entre otras cosas, una calculadora. Pueden hacer todas las operaciones básicas:
-
-2+1
-[1] 3
-Prueben otras:
-
-3-5
-
-4*4
-
-16/4
-
-7.15 * sqrt(4)
-Para guardar uno de estos resultados, tenemos que asignarlo a un "objeto" en R. Podemos darle casi cualquier nombre a los objetos, pero una restricción importante es que no podemos nombrarlos comenzando por un número. Para guardar usamos el símbolo = (aunque también se puede usar <-).
-
-x = 2+1
-
-otro_numero = 7.15 * sqrt(4)
-Para ver el contenido de uno de estos objetos, simplemente tecleamos su nombre en R:
-
-otro_numero
-[1] 14.3
-La ventaja de guardar así los resultados, es que podemos seguirlos usando en nuevas operaciones:
-
-x + 2*otro_numero
-[1] 31.6
-Una de las ventajas de R es que puede realizar operaciones sobre muchos números a la vez. Para ello, primero generamos un objeto que contenga varios números, usando la función c(). Esta instrucción es para combinar.
-
-edades = c(39,36,10,8,1,1,88)
-Para ver los números que acabamos de guardar, simplemente tecleamos edades
-
-edades
-[1] 39 36 10  8  1  1 88
-y ahora sí, podemos realizar cualquier operación sobre todos a la vez:
-
-edades + 1
-
-edades * 10
-También hay muchas funciones que podemos usar en R. Una función consta de una palabra, seguida por paréntesis. Ojo, siempre tienen que abrir y cerrar los paréntesis o R no sabrá que están tratando de ejecutar una función. Dentro de los paréntesis van los argumentos, o valores que queremos procesar:
-
-sum(edades)
-
-mean(edades)
-
-max(edades)
-
-min(edades)
-
-range(edades)
-
-sort(edades)
-
-unique(edades)
-Pueden ver que hace cada una de las funciones de arriba?
-Si no saben el nombre de la función que buscan, pueden tratar de encontrarla usando el comando ?? en la terminal:
-
-??deviation
-Cuál es la función para calcular la "standard deviation"?
-
-Tipos de objectos y manipulación de vectores
-
-Hasta ahora hemos usado solamente valores numéricos. Sin embargo, en R se pueden manejar otros tipos de valores. Por ejemplo, podemos tener valores de texto, los cuales se encierran entre comillas. Del mismo modo que guardamos una serie de números en el objeto edades, podemos guardar una serie de valores de texto en un nuevo objeto:
-
-nombres = c("Homero","Marge","Bart","Lisa","Maggie","Snowball","Abraham")
-Muchas veces necesitamos el texto para etiquetar a los valores numéricos (por ejemplo, tener valores numéricos de expresión con etiquetas de texto para los nombres de los genes). Hay una función names() para asignar nombres o etiquetas de texto:
-
-names(edades) = nombres
-y ahora si vemos el contenido de edades, veremos que ya tiene sus debidas etiquetas:
-
-edades
-  Homero    Marge     Bart     Lisa   Maggie Snowball  Abraham 
-      39       36       10        8        1        1       88 
-Nuestro objecto edades tiene la particularidad de que contiene varios valores. A este tipo de objecto se le llama un "vector" en R. Ya vimos que podemos realizar operaciones matemáticas sobre todos los elementos de un vector a la vez. Pero muchas veces queremos manipular sólo una parte del vector. Para extraer partes de un vector, usamos corchetes cuadrados. Por ejemplo:
-
-Para obtener el primer elemento del vector:
-
-edades[1]
-Homero 
-    39 
-y para obtener el Quinto Elemento:
-
-edades[5]
-Maggie 
-     1 
 Se puede también obtener una serie de elementos del vector a la vez. Para ello, necesitamos indicarle a R todos los "índices" o posiciones de los elementos que queremos. Y recuerden, cuando queremos usar en R una serie de números (en este caso los índices) necesitamos usar c() para combinarlos. Con todo esto tenemos que:
 
 edades[c(1,5)]
