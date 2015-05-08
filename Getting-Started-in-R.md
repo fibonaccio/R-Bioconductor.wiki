@@ -133,7 +133,7 @@ What is the function for "standar deviation"?
 
 So far we have used just numeric values. However, in R is easier to used other kind of data such as text which is denoted by "quotes". Also, we can save it in an object.
 
-Fruits=c("apple","banana","watermelon","pineapple","lemon","strawberry","orange")
+`Fruits=c("apple","banana","watermelon","pineapple","lemon","strawberry","orange")`
 
 **Remember. A vector has to be done with c() and each element reparated by , **
 
@@ -155,9 +155,7 @@ When we want to access to the first position of the vector we just type:
 
 > `1`
 
-What is the fifht element?
-
-Please do not mention love. 
+What is the fifht element?               Please do not mention love. 
 
 
 
