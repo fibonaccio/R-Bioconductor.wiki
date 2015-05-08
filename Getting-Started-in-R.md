@@ -74,7 +74,7 @@ You can use this object whenever you want during the session.
 
 You can do operations directly on the object
 
-`Other_number`
+`Other_number*2`
 
 > `[1] 30.5217`
 
@@ -121,7 +121,7 @@ Functions have arguments that have to be filled. If they are put in order, R wil
 
 What are those functions doing?
 
-There is something intuitive with these functions right? 
+There is something intuitive with these functions, isn't it? 
 
 If you don't know the name of the function you can search for part of it with ??
 
@@ -153,82 +153,108 @@ When we want to access to the first position of the vector we just type:
 
 > `apple`
 
-> `1`
+> `    1`
 
-What is the fifht element?               Please do not mention love. 
+What is the fifth element?               Please do not mention love. 
 
+Multiple series of elements can be obtained at the same time. To do that, we need to indicate the positions of elements required. Remember, multiple numbers are used as a vector so we always have to use c().
 
+Type:
 
-Se puede también obtener una serie de elementos del vector a la vez. Para ello, necesitamos indicarle a R todos los "índices" o posiciones de los elementos que queremos. Y recuerden, cuando queremos usar en R una serie de números (en este caso los índices) necesitamos usar c() para combinarlos. Con todo esto tenemos que:
+`Sold[c(1,5)]`
 
-edades[c(1,5)]
-Homero Maggie 
-    39      1 
-Por último, podemos usar índices negativos para indicarle a R que queremos quitar temporalmente ciertos elementos de un vector:
+> `apple lemon`
 
-edades[-c(1,5)]
-   Marge     Bart     Lisa Snowball  Abraham 
-      36       10        8        1       88 
-Ejercicios:
+> `    1     1`
 
-Cuál es el promedio de las edades, sin contar el de Maggie?
-Quiten a Snowball del vector, ordénenlo y guárdenlo como un nuevo objeto.
+What if we don't want to include but exclude some elements? Any ideas?
 
-Operaciones relacionales
-
-Muchas veces queremos "preguntarle" cosas a los números, como por ejemplo, qué genes tienen un valor de expresión mayor a un umbral. Este tipo de preguntas se contestan mediante operaciones relaciones (mayor que, menor que, igual a, etc). Con nuestro objeto de edades podemos ver esto. Quiénes tienen una edad mayor a 10?
-
-edades
-
-edades > 10
-  Homero    Marge     Bart     Lisa   Maggie Snowball  Abraham 
-      39       36       10        8        1        1       88 
-
-  Homero    Marge     Bart     Lisa   Maggie Snowball  Abraham 
-    TRUE     TRUE    FALSE    FALSE    FALSE    FALSE     TRUE 
-Del mismo modo podemos preguntar cuales son menores que, mayores o iguales que, o iguales a, un valor:
-
-edades < 10
-
-edades >= 10
-
-edades == 1    # OJO! Se usa doble signo de igual, para evitar que se asigne 1 a edades
-  Homero    Marge     Bart     Lisa   Maggie Snowball  Abraham 
-   FALSE    FALSE    FALSE     TRUE     TRUE     TRUE    FALSE 
-
-  Homero    Marge     Bart     Lisa   Maggie Snowball  Abraham 
-    TRUE     TRUE     TRUE    FALSE    FALSE    FALSE     TRUE 
-
-  Homero    Marge     Bart     Lisa   Maggie Snowball  Abraham 
-   FALSE    FALSE    FALSE    FALSE     TRUE     TRUE    FALSE 
-En todos estos casos R nos regresa una serie de valores TRUE/FALSE, usualmente llamados valores lógicos. Un vector de valores lógicos puede resultar muy útil, como se verá en los siguientes ejemplos:
-
-sum(edades > 10)
-
-edades[edades > 10]
-Ejercicios:
-
-Qué hacen las últimas instrucciones?
-Cómo obtienen aquellas edades que son mayores al promedio de todas las edades?
-
-Graficando con R
-
-R es bastante popular por la calidad y variedad de figuras que puede generar. Una vez que nuestros datos estan en un objeto en R, es relativamente sencillo hacer figuras con ellos. Por ejemplo, podemos simplemente graficar las edades:
-
-plot(edades)
-Verán algo así:
+Don't scroll ¬¬   
 
 
-Otros tipos de figuras que pueden generar:
+`Sold[-c(1,5)]`
 
-barplot(edades)
+> `banana watermelon  pineapple strawberry     orange`
+> `     1          2          3          8         13` 
 
-pie(edades)
 
-hist(edades)
+Exercise:
 
-  
-Todas estas funciones tienen su página de ayuda, accesible por ejemplo con ?hist. También existe una gran cantidad de información avanzada sobre los parámetros que podemos cambiar al graficar, en ?par. Toma tiempo acostumbrarse a todos ellos. Por ahora veamos un ejemplo de complejidad media:
+What is the mean of sold fruits with out counting strwaberries?
+
+Put out the watermelons, sort the new data and keep it in a new object. (If feel lucky use nested functions)
+
+### Relational operators
+
+Sometimes we want to know features from the numbers, such as, The number of sharks with a length bigger than 2 meters. This kind of questions can be answered by relational operators (greater than, less than, equal to, etc).
+
+Whit the object Sold. What fruits were sold more than 3 times?
+
+`Sold`
+
+`Sold > 10`
+
+>`      apple     banana watermelon  pineapple      lemon strawberry     orange` 
+
+>`          1          1          2          3          5          8         13`
+
+>`      apple     banana watermelon  pineapple      lemon strawberry     orange`
+
+>`      FALSE      FALSE      FALSE      FALSE       TRUE       TRUE       TRUE`
+
+We also can ask which of the are less tha, greater than or equal to a certain value:
+
+`Sold < 10`
+
+`Sold == 5 #We used "==" to avoid the assignation of 5 in the object 5`
+
+
+> `     apple     banana watermelon  pineapple      lemon strawberry     orange`
+
+> `      TRUE       TRUE       TRUE       TRUE       TRUE       TRUE      FALSE`
+
+
+>`      apple     banana watermelon  pineapple      lemon strawberry     orange` 
+
+>`      FALSE      FALSE      FALSE      FALSE       TRUE      FALSE      FALSE`
+
+All this comparisons returned values of TRUE/FALSE, usually called logical vectors, also we can think of them of as values of 1/0 respectively. A vector of logical values can be very usefull:
+
+
+`sum(Sold > 3)`
+
+`Sold [Sold > 3]`
+
+
+Exercises:
+
+What's going on the last instructions?
+
+How do you get the fruit that were sold upper the average of all fruits?
+
+
+### Let's do some graphs!
+
+R is very popular for the cality and variety of figures that it can generate. Once the data are in an object, is sort of simple to make figures with them. For example, we can graph the sold fruits:
+
+`plot(Sold)`
+
+
+And you will see something like this:
+
+![](https://cloud.githubusercontent.com/assets/6867095/7541920/bc96c96c-f56d-11e4-8fe5-a53e16b0ae24.png)
+
+Or we can use other figures just typing:
+
+`barplot(Sold)`
+
+`pie(Sold)`
+
+`hist(Sold)`
+
+All these functions have their own help, you can access to it using ? symbol before the function `?hist`. There is a great variety of information about the arguments and parameters to make more detailed graphics using `?par`. Takes a bit of time to get used to them. By now let's do an example with some complexity.
+
+
 
 hist(edades, col="skyblue", main="El Histograma Azul", ylab="Personas")
 
@@ -290,4 +316,4 @@ Podemos también especificar índices en sólo una de las dimensiones:
 
 tab[c(1,6,10), ]
 
-tab[, c(1,3)]           # OJO, no se les olvide poner la primera coma
+tab[, c(1,3)]           # OJO, no se les olvide poner la primera coma``
