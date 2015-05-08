@@ -19,7 +19,7 @@ The intention of this course is to get the basic knowledge to get involved in [R
 
 ###
 
-LCG. J. Fabricio Lopez-Hernandez
+LCG.   J. Fabricio Lopez-Hernandez
 e-mail: fabricio.lo.hdz@gmail.com
 
 R statistics is a free software for STATISTICA computing and GRAPHICS. It compiles and runson a wide variety of UNIX platforms, such as Windows and MacOS. 
