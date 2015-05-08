@@ -9,27 +9,18 @@ The intention of this course is to get the basic knowledge to get involved in [R
 ### Schedule
 
 
-
-
-
-Día 5. 2hrs (Práctico)
-Análisis de expresión diferencial de genes sobre datos reales
-Análisis de dispersión
-Normalización
-Visualización
-
 | Day        | Module           | Code|
 | ------------- |--------------| ------|
 | Monday      | Whats a computer (Lo de la presentacion) | [Getting Started in R](https://github.com/fibonaccio/R-Bioconductor/wiki/Tuesday/_edit)  |
-| Tuesday      | R back to Basis (Tipos de datos)      |    |
-| Wendnesday |   R Bioconductor    |  DNA Analysis |
-| Thursday | Sequencing   |  Working on genomics |
-| Friday | Transcriptomics    |   Differential Expression  |
+| Tuesday      | R back to Basis (Tipos de datos)      |   [Basic work on R](https://github.com/fibonaccio/R-Bioconductor/wiki/Basic-work-on-R) |
+| Wendnesday |   R Bioconductor    |  [DNA analysis](https://github.com/fibonaccio/R-Bioconductor/wiki/DNA-analysis) |
+| Thursday | Sequencing   |  [Working on Genomics](https://github.com/fibonaccio/R-Bioconductor/wiki/_new) |
+| Friday | Transcriptomics    |   [Differential Expression](https://github.com/fibonaccio/R-Bioconductor/wiki/Differential-Expression) |
 
-###https://github.com/fibonaccio/R-Bioconductor/wiki/Basic-work-on-R
+###
 
 LCG. J. Fabricio Lopez-Hernandez
-e-mail= fabricio.lo.hdz@gmail.com
+e-mail: fabricio.lo.hdz@gmail.com
 
 R statistics is a free software for STATISTICA computing and GRAPHICS. It compiles and runson a wide variety of UNIX platforms, such as Windows and MacOS. 
 
