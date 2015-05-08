@@ -175,6 +175,7 @@ Don't scroll ¬¬
 `Sold[-c(1,5)]`
 
 > `banana watermelon  pineapple strawberry     orange`
+
 > `     1          2          3          8         13` 
 
 
@@ -261,64 +262,89 @@ All these functions have their own help, you can access to it using ? symbol bef
 ![](https://cloud.githubusercontent.com/assets/6867095/7544792/35ab2ae8-f585-11e4-9949-eab8addc92b1.png)
 
 
-There are different ways to 
-
-Hay muchas maneras de guardar estas imágenes. Por ejemplo, para guardar la última en un archivo PDF hacemos lo siguiente:
-
-pdf("histograma.pdf")
+There are different ways to save images. We can do it in PDF typing:
 
 
+`pdf("histogram.pdf")`
 
-hist(edades, col="skyblue", main="El Histograma Azul", ylab="Personas")
+`hist(Sold, col="skyblue", main="Blue Histogram", ylab="Sold Fruits")`
 
-dev.off()
-La función pdf() crea un archivo "histograma.pdf" y todas las instrucciones de graficación que hagamos de ahí en adelante se guardarán en este archivo (y no saldrán en pantalla). Para cerrar el archivo correctamente, tenemos que usar la función dev.off().
+`dev.off()`
 
+The function `pdf()` creates a file "histogram.pdf" and all the graph instruction will be keep in the file. The outcome will not be displayed. To close the file and indicate that we already have finished the graph we use the function `dev.off()`.
 
-Leyendo archivos y manipulando tablas
+### Reading files and tables manipulation.
 
-Por lo general no queremos estar metiendo nuestros datos a mano en R. Si ya tenemos una serie de números en un archivo de texto, los podemos importar a R fácilmente. Para este ejercicio, bajen el archivo num.txt y guárdenlo en el directorio de trabao de R.
+In general, we don't want to edit tables by hand in R. If we already have values in a text file, we can import them in R easily. For this exercise, download the [file](http://datos.langebio.cinvestav.mx/~cei/cursos/R/datos/num.txt) using right click and selecte "Save as". Please save it in the current working directory. This information can be obtained using the fucntion `getwd()`.
+
 
 Para esto pueden ser útiles las siguientes funciones, para saber cuál es el directorio de trabajo de nuestra sesión de R y para listar los archivos que se encuentran ahí:
 
-getwd()
+`getwd()`
 
-list.files()
-Si ven el archivo "num.txt" en esta lista?
-Para importar el contenido de un archivo vamos a usar la función scan():
+`list.files()`
 
-num = scan("num.txt")
 
-num
- [1] 252 141 165 174 192 225 176 191 229 170 125 229 176 190 189 ...
-Prueben algunas de las funciones que han venido usando sobre estos números
+Do you se the file "num.txt" in this list?
 
-Ya para finalizar esta sesión vamos a usar un ejemplo un poco más realista. El archivo tab.txt contiene una tabla de valores de expresión para 50 genes (renglones) en 3 condiciones (columnas). Salven este archivo también en su directorio de trabajo.
+Let's assume we don't care about the content of the file and we will use the function `scan()`;
+Para importar el contenido de un archivo vamos a usar la función `scan()`:
 
-Archivos que se encuentren correctamente formateados como tablas (el mismo número de columnas en cada renglón) los podemos leer directamente con read.table():
+`num = scan("num.txt")`
 
-tab = read.table("tab.txt")
+> `num`
 
-tab
-       cond1 cond2 cond3
-gene1    252   233   182
-gene2    141   179   216
-gene3    165   195   175
-gene4    174   190   188
-gene5    192   231   194
-gene6    225   142   197
-...
-Una manera de visualizar este tipo de datos es con un boxplot(), que nos muestra la distribución de los valores numéricos en cada columna de una tabla:
+> `[1] 252 141 165 174 192 225 176 191 229 170 125 229 176 190 189 ...`
 
-boxplot(tab, col=c("red","green","blue"))
+Try some of the functions used previously...
 
-Ya habíamos visto que con corchetes cuadrados podemos extraer (con índices positivos) o eliminar (con índices negativos) partes de un vector. Lo mismo podemos hacer para tablas, sin embargo una tabla consta de dos dimensiones: renglones y columnas. En estos casos, los corchetes cuadrados van a aceptar dos series de índicies, separados por una coma:
 
-tab[c(1,6,10), c(1,3)]
-       cond1 cond3
-gene1    252   182
-gene6    225   197
-gene10   170   192
+To finish this session, we are goint to use a more realistic example. In the file [tab.txt](http://datos.langebio.cinvestav.mx/~cei/cursos/R/datos/tab.txt) there is a table with 50 genes (each row) in 3 conditions (columns). Save this file in the current working directory.
+
+If the file is the correct format (same number of columns in each raw) we can read it using the function `read.table()`
+
+`tab = read.table("tab.txt")`
+
+`tab`
+
+
+>`        cond1 cond2 cond3`
+
+>` gene1    252   233   182`
+
+>` gene2    141   179   216`
+
+>` gene3    165   195   175`
+
+>` gene4    174   190   188`
+
+>` gene5    192   231   194`
+
+>` gene6    225   142   197`
+
+>` ...                     `
+
+There is a simple way to see this data using `boxplot()`, this shows the distribution of the numeric values in each column of the table:
+
+`boxplot(tab, col=c("red","green","blue"))`
+
+![](https://cloud.githubusercontent.com/assets/6867095/7545969/75ef04b8-f58e-11e4-9e4f-c9708a88f51b.png)
+
+We have seen that using `[]` we can select or restrict the elements of the vector. We can do the same things with tables, nonentheless a table is two dimensional. In this case, brackets must be separated by a ",". 
+
+Find out what happens when selecting certain elements before and after the comma.
+
+
+`tab[c(1,6,10), c(1,3)]`
+
+>`        cond1 cond3`
+
+>` gene1    252   182`
+
+>` gene6    225   197`
+
+>` gene10   170   192`
+
 Podemos también especificar índices en sólo una de las dimensiones:
 
 tab[c(1,6,10), ]
