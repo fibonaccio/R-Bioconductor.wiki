@@ -11,7 +11,7 @@ The intention of this course is to get the basic knowledge to get involved in [R
 
 | Day        | Module           | Code|
 | ------------- |--------------| ------|
-| Monday      | Whats a computer (Lo de la presentacion) | [Getting Started in R](https://github.com/fibonaccio/R-Bioconductor/wiki/Tuesday/_edit)  |
+| Monday      | What's a computer (Lo de la presentacion) | [Getting Started in R](https://github.com/fibonaccio/R-Bioconductor/wiki/Tuesday/_edit)  |
 | Tuesday      | R back to Basis (Tipos de datos)      |   [Basic work on R](https://github.com/fibonaccio/R-Bioconductor/wiki/Basic-work-on-R) |
 | Wendnesday |   R Bioconductor    |  [DNA analysis](https://github.com/fibonaccio/R-Bioconductor/wiki/DNA-analysis) |
 | Thursday | Sequencing   |  [Working on Genomics](https://github.com/fibonaccio/R-Bioconductor/wiki/_new) |
