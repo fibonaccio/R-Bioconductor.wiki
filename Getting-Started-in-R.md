@@ -18,7 +18,7 @@ As is common we have to say hello world.
 
 `print("Hello world")`
 
-> [1] "Hello world"
+> `[1] "Hello world"`
 
 To get help in R of any function, we have to writte "?" before the name of the function. 
 
