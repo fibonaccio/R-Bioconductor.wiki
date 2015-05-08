@@ -22,7 +22,7 @@ The intention of this course is to get the basic knowledge to get involved in [R
 LCG.   J. Fabricio Lopez-Hernandez
 e-mail: fabricio.lo.hdz@gmail.com
 
-R statistics is a free software for STATISTICA computing and GRAPHICS. It compiles and runson a wide variety of UNIX platforms, such as Windows and MacOS. 
+"R statistics is a free software for STATISTICAL computing and GRAPHICS. It compiles and runson a wide variety of UNIX platforms, such as Windows and MacOS."
 
 R can be[downloaded](![](http://www.r-project.org/Rlogo.jpg)![](http://www.bioconductor.org/images/logo_bioconductor.gif)).
 
@@ -30,3 +30,6 @@ R can be[downloaded](![](http://www.r-project.org/Rlogo.jpg)![](http://www.bioco
 R version 3.2.0 (Full of Ingredients) has been released on 2015-04-16.
 
 
+More manuals and courses.
+
+Are made simple or  [Using R for Introductory Statistics](http://cbb.sjtu.edu.cn/~mywu/bi217/usingR.pdf)
