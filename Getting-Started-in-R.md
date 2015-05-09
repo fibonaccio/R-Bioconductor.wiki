@@ -345,8 +345,5 @@ Find out what happens when selecting certain elements before and after the comma
 
 >` gene10   170   192`
 
-Podemos también especificar índices en sólo una de las dimensiones:
 
-tab[c(1,6,10), ]
-
-tab[, c(1,3)]           # OJO, no se les olvide poner la primera coma``
+What dimension is the firts? Which 
