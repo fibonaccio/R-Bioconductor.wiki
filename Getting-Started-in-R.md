@@ -10,7 +10,7 @@ When opening RDesktop it might look like this. It doesn't matter the Operative S
 
 ![](https://cloud.githubusercontent.com/assets/6867095/7532044/1a0dd682-f517-11e4-95de-62248630378b.png)
 
-You can work by termianl in the lower panel or with an R script in the upper panel.
+You can work by terminal in the lower panel or with an R script in the upper panel.
  
 During this course you can copy and paste the code on the Script.
 
@@ -24,9 +24,9 @@ To get help in R of any function, we have to writte "?" before the name of the f
 
 `?print`
 
-Depending on the operative system the information could be displayed in the same or other window.
+Depending on the operative system the information could be displayed in the same or a different window.
 
-So far we don't want to quit our session but to finish is necessary to write.
+So far we don't want to quit our session; but to finish is necessary to write:
 
 `q()`
 
@@ -34,9 +34,9 @@ or
 
 `quit()`
 
-When variables have been generated R always asks if you want to "Save workspace image?", this allows to save the data generated, this time we will say no.
+When variables have been generated R always asks if you want to "Save workspace image?", this allows us to save the data generated, this time we will say no.
 
-Open RStudio again and let's start to do some basic mathematical operation and asignation.
+Open RStudio again and let's start to do some basic mathematical operations and asignations.
 
 R is among other thins a calculator. So, when needed is possible to do some basic operations:
 
@@ -54,13 +54,15 @@ Feel free to try others...
 
 `55/34 * sqrt(89)` 
 
-To keep one of these results, we have to assign it to an "object", Variables are for commands and functions (this could be considered technical). 
+To keep one of these results, we have to assign it to an "object", Variables are for commands and functions (this could be considered a littel bit technical). 
 
 We can name it as we want, but the name cannot start with a number. To do so we can use the symbol = (but also can be used <-).
 
 `x = 2+1`
 
-This one is not displayed because is saved in x.
+`x <- 2+1`
+
+This time the result is displayed because is saved in x.
 
 `Other_number = 55/34 * sqrt(89)`
 
@@ -99,7 +101,7 @@ One of the main advantages of R is the recursive method to do operations on cert
 
 `Sold* 1.3`
 
-Beside functions, we can use R with functions. A function is a word followed by parenthesis. They must be open and closed or R will not detect when the function finishes or when the arguments are already typed.
+Beside operators, we can use R with functions. A function is a word followed by parenthesis; they must be open and closed or R will not detect when the function finishes or when the arguments are already typed.
 
 Let's try some functions.
 
@@ -115,15 +117,15 @@ Let's try some functions.
 
 `unique(Sold)`
 
-Functions have arguments that have to be filled. If they are put in order, R will take it in the order showed in the help, in case of selecting a specific one it has to be named and assigned.
+Functions have arguments that have to be filled. If they are put in order, R will take it in the order showed in help, in case of selecting a specific one it has to be named and assigned.
 
-`sort(Sold,decreasing=TRUE)`
+`sort(Sold, decreasing = TRUE)`
 
 What are those functions doing?
 
 There is something intuitive with these functions, isn't it? 
 
-If you don't know the name of the function you can search for part of it with ??
+If you don't know the name of the function you can search for part of it with `??`
 
 `??nique`
 
@@ -131,15 +133,15 @@ What is the function for "standar deviation"?
 
 # Object and vectors
 
-So far we have used just numeric values. However, in R is easier to used other kind of data such as text which is denoted by "quotes". Also, we can save it in an object.
+So far we have used just numeric values. However, in R is easier to use other kind of data such as text which is denoted by "quotes". Also, we can save it in an object.
 
-`Fruits=c("apple","banana","watermelon","pineapple","lemon","strawberry","orange")`
+`Fruits = c("apple" , "banana" , "watermelon" , "pineapple" , "lemon" , "strawberry" , "orange")`
 
 **Remember. A vector has to be done with c() and each element reparated by , **
 
-Sometimes, values are associated with features or names. To assign names there is a function called names().
+Sometimes, values are associated with features or names. To assign names to a elements in the object there is a function called names().
 
-`names(Sold)= Fruits`
+`names(Sold) = Fruits`
 
 Do you notice something different when observed the object Number.
 
