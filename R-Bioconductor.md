@@ -27,7 +27,7 @@ e-mail: fabricio.lo.hdz@gmail.com
 
 R can be [downloaded](http://www.r-project.org/).
 
-# Current Version
+## Current Version
 R version 3.2.0 (Full of Ingredients) has been released on 2015-04-16.
 
 
