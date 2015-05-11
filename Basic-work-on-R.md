@@ -115,19 +115,22 @@ Is boxplot a better way to explore the data?
 
 What I want to stress is the idea of that data representation must be taken carefully and the graphs must be shown in the best fashion.
 
-Normalización de los datos
+We already know how to see this data... but can we work with it?
 
-De acuerdo a lo que hemos visto de la distribución de los datos, podemos imaginar que todas las muestras tienen la misma distribución pero que éstas se encuentran recorridas hacia mayor o menor expresión promedio.
+We have to normalize the data.
 
-Para corregir, o normalizar, estas diferencias, podemos hacer algo tan sencillo como centrar todas las distribuciones a un mismo valor. Cómo creen que podemos hacer esto en R?
+So far we have observed that they have a very similar distribution. Let's assume they have the same distribution with some skewed data.
 
-Intentemos aprovechando que sabemos utilizar el ciclo for:
+This time to normalize we are going to use median value. How can we do it? Let's use a for.
 
-exprNorm = expr     # guardemos una copia para no sobreescribir los datos originales
+exprNorm = expr     # Let's save a copy.
 
-for (i in 1:ncol(exprNorm)) {
-   exprNorm[,i] = exprNorm[,i] - median(exprNorm[,i])
-}
+`for (i in 1:ncol(exprNorm)) {`
+
+`   exprNorm[,i] = exprNorm[,i] - median(exprNorm[,i])`
+
+`}`
+
 Cómo saber si funcionó? Fácil, una imágen!
 
 par(mfrow=c(1,2))
