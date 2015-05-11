@@ -34,3 +34,7 @@ R version 3.2.0 (Full of Ingredients) has been released on 2015-04-16.
 More manuals and courses.
 
 Are made simple or  [Using R for Introductory Statistics](http://cbb.sjtu.edu.cn/~mywu/bi217/usingR.pdf)
+
+Very useful [Quick-R] (http://www.statmethods.net/) 
+
+The R [Cookbook] (http://www.cookbook-r.com/)
