@@ -348,4 +348,4 @@ Find out what happens when selecting certain elements before and after the comma
 >` gene10   170   192`
 
 
-What dimension is the firts? Which 
+What dimension is the first?
