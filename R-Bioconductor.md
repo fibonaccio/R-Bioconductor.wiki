@@ -49,6 +49,6 @@ How to install a package of Bioconductor?
 
 Example
 
-> `source("http://bioconductor.org/biocLite.R")`
+`source("http://bioconductor.org/biocLite.R")`
 
-> `biocLite(Biostrings)`
+`biocLite(Biostrings)`
