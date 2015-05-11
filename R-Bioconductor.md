@@ -39,6 +39,8 @@ Very useful [Quick-R] (http://www.statmethods.net/)
 
 The R [Cookbook] (http://www.cookbook-r.com/)
 
+## Bioconductor
+
 How to install a package of Bioconductor?
 
 > `source("http://bioconductor.org/biocLite.R")`
