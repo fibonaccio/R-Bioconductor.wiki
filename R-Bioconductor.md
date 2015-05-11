@@ -38,3 +38,15 @@ Are made simple or  [Using R for Introductory Statistics](http://cbb.sjtu.edu.cn
 Very useful [Quick-R] (http://www.statmethods.net/) 
 
 The R [Cookbook] (http://www.cookbook-r.com/)
+
+How to install a package of Bioconductor?
+
+> `source("http://bioconductor.org/biocLite.R")`
+
+> `biocLite()`
+
+Example
+
+> `source("http://bioconductor.org/biocLite.R")`
+
+> `biocLite(Biostrings)`
