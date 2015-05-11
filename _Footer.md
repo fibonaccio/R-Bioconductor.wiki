@@ -1,4 +1,1 @@
-Super footer
-
-
-Super footer
+.
