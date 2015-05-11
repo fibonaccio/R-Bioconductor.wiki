@@ -25,7 +25,7 @@ e-mail: fabricio.lo.hdz@gmail.com
 
 "R statistics is a free software for STATISTICAL computing and GRAPHICS. It compiles and runson a wide variety of UNIX platforms, such as Windows and MacOS."
 
-R can be[downloaded](![](http://www.r-project.org/Rlogo.jpg)![](http://www.bioconductor.org/images/logo_bioconductor.gif)).
+R can be [downloaded](http://www.r-project.org/).
 
 # Current Version
 R version 3.2.0 (Full of Ingredients) has been released on 2015-04-16.
