@@ -12,7 +12,7 @@ The intention of this course is to get the basic knowledge to get involved in [R
 | Day        | Module           | Code|
 | ------------- |--------------| ------|
 | Monday      | What's a computer  | [Getting Started in R](https://github.com/fibonaccio/R-Bioconductor/wiki/Getting-Started-in-R)  |
-| Tuesday      | R back to Basis    |   Basic work on R |
+| Tuesday      | R back to Basis    |   [Basic work on R](https://github.com/fibonaccio/R-Bioconductor/wiki/Basic-work-on-R) |
 | Wendnesday |   R Bioconductor    |  DNA analysis|
 | Thursday |  [Sequencing](https://github.com/fibonaccio/R-Bioconductor/wiki/Sequencing)  |  Working on Genomics |
 | Friday | Transcriptomics    |   Differential Expression |
