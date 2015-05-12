@@ -4,7 +4,7 @@ This day we are going to work with control structures and different type of data
 
 Please download [the table](http://datos.langebio.cinvestav.mx/~cei/cursos/R/datos/expr.txt) where data of expression is present.
 
-Those are the expression values for 10,000 genes between two conditions (wt and ko) each one whith three replicates.
+Those are the expression values for 10,000 genes between two conditions (wt and ko) each one with three replicates.
 
 This time we are going to analyze the data in a more manual way. 
 
@@ -33,11 +33,11 @@ Do you remember how to import a table? (Remember to keep it in the current worki
 
 >` [1] 10000     6`
 
-What we have to know about the data is that they are different genes, they were measured in three samples from the genotype "ko" and three more in the genotype "wt". We have to assume that most of the genes don't have to change between samples and genotyp. However, there must be certain genes that have changes, probably some of them will increase their expression values and other decrease.
+What we have to know about the data is that they are different genes, they were measured in three samples from the genotype "ko" and three more in the genotype "wt". We have to assume that most of the genes don't have to change between samples and genotype. However, there must be certain genes that have changes, probably some of them will increase their expression values and other decrease.
 
 Let's take a look. 
 
-How do we start? Remember, WE HAVE TO TAKE A LOOK on the data to make an inference. This table is too big to study it with a simple peak, instead we are going to make a graph. For this boxplot it's good!
+How do we start? Remember, WE HAVE TO TAKE A LOOK on the data to make an inference. This table is too big to study it with a simple peek, instead we are going to make a graph. For this boxplot it's good!
 
 `boxplot(expr, col=rainbow(6), main="boxplot, raw data")`
 
@@ -47,11 +47,11 @@ Do they look good? Did we expect that graph? Remember that we assumed there were
 
 Probably is not clear enough when using a boxplot, for those familiarized with histograms... How can we represent this data with histograms?
 
-Histograms are made to look a distributions, so we have to specify the data:
+Histograms are made to look distributions, so we have to specify the data:
 
 `hist(expr[,1], breaks=50, main=1, col="skyblue", xlab="gene expression")`
 
-What are we selecting?
+What are we selecting? Yes, the first column.
 
 ![](https://cloud.githubusercontent.com/assets/6867095/7572579/0eedd26a-f7d4-11e4-8e80-edfad66252e5.png)
 
@@ -93,9 +93,9 @@ This time we are going to nest the outcome of a function in other structure to p
 
 `}`
 
-If you do this, the "for" cycle will generate each plot one after other, but we cannot watch them together. With R we can control the number of graphs produced in a page. Imagin that the page can be divided in a table with different number of cells but this time they are going to be filled with images not values.  To do so, we have to specify the number of rows and columns.
+If you do this, the "for" cycle will generate each plot one after other, but we cannot watch them together. With R we can control the number of graphs produced in a page. Imagine that the page can be divided in a table with different number of cells but this time they are going to be filled with images not values.  To do so, we have to specify the number of rows and columns.
 
-So if we want to show the same result as the default we have to use `mfrow=c(1,1)` but we don't want that. We want six images. The instruction `par()` opens a new graph display with the parameter given. When plotted a figure it will be filled in each position of the big image.
+So if we want to show the same result as the default we have to use `mfrow=c(1,1)` but we don't want that; we want six images. The instruction `par()` opens a new graph display with the parameter given. When plotted a figure it will be filled in each position of the big image.
 
 `par(mfrow = c(2,3))`
 
@@ -157,9 +157,9 @@ First, take a look again to the data.
 
 2. Compare the average value of each gene between "ko" and "wt".
 
-To get the average values of each condition for each gene we can do a `for()` again. This is what we would do usually with any other language. We will do it very with part of the data just to make a proof of principle:
+To get the average values of each condition for each gene we can do a `for()` again. This is what we would do usually with any other language. We will do it  with part of the data just to make a proof of principle:
 
-We will change the table, which is a `data.frame` to a matrix using the function `as.XXXX`.
+We will change the table, which is a `data.frame` to a matrix using the function `as.matrix`. We can change multiple kind of objects using the function `as.XXX()`
 
 `mini = as.matrix(head(exprNorm, 3))`
 
@@ -223,7 +223,6 @@ As is commonly used a `for()` could be "easy" to use but, the result could be di
 To do this processes more efficiently, in R exist some functions with related to `apply()` that allow us to "apply" a function on many elements in one step. In this specific case we can do it this way (feel free to use `?apply` to know more parameters):
 
 
-
 `apply(mini[,1:3], 1, mean)`
 
 `apply(mini[,4:6], 1, mean)`
@@ -248,20 +247,17 @@ We can observe that `apply()` need 3 arguments:
 Now feel powerful. From this moment you will not have to copy + paste in a calculator all the information generated in your projects. As simple as a single line!
 
 
-
-
 ### Exercises
 Use apply, to get the average expression by condition, not by gene (6 conditions).
 
-For all the genes, get a vector that contains the difference between the average value of "ko" and "wt".Creat a histogram.
+For all the genes, get a vector that contains the difference between the average value of "ko" and "wt". Create a histogram.
 
 It might look like this:
-
 
 ![](https://cloud.githubusercontent.com/assets/6867095/7581728/53499e32-f83b-11e4-9e6a-d5e1090567c7.png)
 
 
-Is this distribution expected? How do we see the result if we use the raw expression data before normalization? We just have to change exprNorm by expr and repeat the process.
+Is this distribution expected? How do we see the result if we use the raw expression data before normalization? We just have to change `exprNorm` by `expr` and repeat the process.
 
 `exprKo = exprNorm[,1:3]`
 
@@ -277,12 +273,11 @@ Is this distribution expected? How do we see the result if we use the raw expres
 
 So far we have observed the differences, but Are they "significative"?
 
-
 Let's discuss.
 
-One of the main goals in expression analyses are the changes associated with gene expression. However greater changes is not synonym of a more trustable change. We have to consider the variation of values within samples. For this have been developed different statistical methodologies or test.
+One of the main goals in expression analyses are the changes associated with gene expression. However greater changes is not synonym of a more trustable change. We have to consider the variation of values within samples of the same condition. For this have been developed different statistical methodologies or test.
 
-What we want to get from different statistical test is to know if the data occured by chance (null hypothesis). If we found that the probability to get the difference by chance is to small we will reject the null hypothesis, hence we accept the alternative hypothesis(the differences are real). Today we are going to use a T test or t-Student.
+What we want to get from a statistical test is to know if the data occured by chance (null hypothesis). If we found that the probability to get the difference by chance is to small we will reject the null hypothesis, hence we accept the alternative hypothesis(the differences are real). Today we are going to use a T test or t-Student.
 
 
 ### T-test
