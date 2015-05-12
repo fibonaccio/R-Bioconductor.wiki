@@ -93,13 +93,13 @@ To see the numbers... you know what to do.
 
 `Sold`
 
-> `[1] 39 36 10  8  1  1 88`
+> `[1] 1  1  2  3  5  8 13`
 
 One of the main advantages of R is the recursive method to do operations on certain class of objects. For instance we can make an operation on the object multiple times with one single operation.
 
-`Sold+ 5`
+`Sold + 5`
 
-`Sold* 1.3`
+`Sold * 1.3`
 
 Beside operators, we can use R with functions. A function is a word followed by parenthesis; they must be open and closed or R will not detect when the function finishes or when the arguments are already typed.
 
@@ -183,19 +183,19 @@ Don't scroll ¬¬
 
 Exercise:
 
-What is the mean of sold fruits with out counting strwaberries?
+What is the mean of sold fruits with out counting strawberries?
 
 Put out the watermelons, sort the new data and keep it in a new object. (If feel lucky use nested functions)
 
 ### Relational operators
 
-Sometimes we want to know features from the numbers, such as, The number of sharks with a length bigger than 2 meters. This kind of questions can be answered by relational operators (greater than, less than, equal to, etc).
+Sometimes we want to know features from the numbers, such as, the number of sharks with a length bigger than 2 meters. This kind of questions can be answered by relational operators (greater than, less than, equal to, etc).
 
 Whit the object Sold. What fruits were sold more than 3 times?
 
 `Sold`
 
-`Sold > 10`
+`Sold > 5`
 
 >`      apple     banana watermelon  pineapple      lemon strawberry     orange` 
 
@@ -205,7 +205,7 @@ Whit the object Sold. What fruits were sold more than 3 times?
 
 >`      FALSE      FALSE      FALSE      FALSE       TRUE       TRUE       TRUE`
 
-We also can ask which of the are less tha, greater than or equal to a certain value:
+We also can ask which of the are less than, greater than or equal to a certain value:
 
 `Sold < 10`
 
@@ -221,7 +221,7 @@ We also can ask which of the are less tha, greater than or equal to a certain va
 
 >`      FALSE      FALSE      FALSE      FALSE       TRUE      FALSE      FALSE`
 
-All this comparisons returned values of TRUE/FALSE, usually called logical vectors, also we can think of them of as values of 1/0 respectively. A vector of logical values can be very usefull:
+All this comparisons returned values of TRUE/FALSE, usually called logical vectors, also we can think of them of as values of 1/0 respectively. A vector of logical values can be very useful:
 
 
 `sum(Sold > 3)`
