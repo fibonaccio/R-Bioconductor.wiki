@@ -6,7 +6,7 @@ R can run via Shell in Unix and Unix-like systems and in R
 
 ***
 
-When opening RDesktop it might look like this. It doesn't matter the Operative System used.
+When opening RStudio it might look like this. It doesn't matter the Operative System used.
 
 ![](https://cloud.githubusercontent.com/assets/6867095/7532044/1a0dd682-f517-11e4-95de-62248630378b.png)
 
