@@ -33,7 +33,7 @@ Do you remember how to import a table? (Remember to keep it in the current worki
 
 >` [1] 10000     6`
 
-What we want to know about the data is that they are different genes, they were measured in three samples from the genotyp "ko" and three more in the genotype "wt". We have to assume that most of the genes don't have to change between samples and genotyp. However, there must be certain genes that have changes, probably some of them will increase their expression values and other decrease.
+What we have to know about the data is that they are different genes, they were measured in three samples from the genotype "ko" and three more in the genotype "wt". We have to assume that most of the genes don't have to change between samples and genotyp. However, there must be certain genes that have changes, probably some of them will increase their expression values and other decrease.
 
 Let's take a look. 
 
@@ -123,7 +123,7 @@ So far we have observed that they have a very similar distribution. Let's assume
 
 This time to normalize we are going to use median value. How can we do it? Let's use a for.
 
-exprNorm = expr     # Let's save a copy.
+`exprNorm = expr     # Let's save a copy. (When using "#" you can comment a line)`
 
 `for (i in 1:ncol(exprNorm)) {`
 
@@ -131,230 +131,344 @@ exprNorm = expr     # Let's save a copy.
 
 `}`
 
-Cómo saber si funcionó? Fácil, una imágen!
+How do we know if it worked? Easy, an image!
 
-par(mfrow=c(1,2))
 
-boxplot(expr, col=rainbow(6), main="raw data")
-boxplot(exprNorm, col=rainbow(6), main="normalized data")
+`par(mfrow=c(1,2))`
 
-Estos datos son perfectamente válidos, pero si quisieran que los valores se parezcan más a los originales, es decir, que no tengan negativos, cómo le harían?
+`boxplot(expr, col=rainbow(6), main="Raw data")`
 
-Comparar valores promedio entre condiciones
+`boxplot(exprNorm, col=rainbow(6), main="Normalized data")`
 
-Ahora que estamos contentos con cómo se ven los datos, prosigamos a hacer una análisis comparativo. Este experimento es muy sencillo, ya que tiene solamente dos condiciones. Lo que queremos preguntarle a los datos es: qué genes se encuentran expresados diferentemente, en promedio, en los "ko" comparado con los "wt"?
+![](https://cloud.githubusercontent.com/assets/6867095/7581147/237bd794-f834-11e4-97a0-81307ff8b37f.png)
 
-Cómo creen que debemos empezar a contestar esta pregunta?
-Primeramente, debemos calcular el promedio de expresión entre las muestras "ko" como las muestras "wt", para cada uno de los genes. Con las herramientas que ya tenemos, probablemente tendríamos que utilizar un ciclo for para esto. Hagamos un pequeño ejemplo:
+### Compare values between conditions
 
-mini = as.matrix(head(exprNorm, 3))
+So far we are satisfied how the data is shown. Let's make a comparative analysis. This experiment is very simple, because we have just two conditions. In this case what we want to know is: 
+Differentially expressed genes (BE CAREFUL, THERE ARE MULTIPLE WAYS TO GET DIFFERENTIALLY EXPRESSED GENES) between genes of "ko" conditions and "wt", this time we will used the average value as the value to test.
 
-mini
+How can we do it? (This is part of thinking before doing).
 
-rownames(mini)    # rownames nos regresa los nombres de los renglones
+First, take a look again to the data.
 
-for (i in rownames(mini)) { 
-   koMean = mean(mini[i,1:3])
-   wtMean = mean(mini[i,4:6])
+`head(exprNorm)`
+
+1. We have to calculate the average expression in "ko" samples and in "wt" for each gene.
+
+2. Compare the average value of each gene between "ko" and "wt".
+
+To get the average values of each condition for each gene we can do a `for()` again. This is what we would do usually with any other language. We will do it very with part of the data just to make a proof of principle:
+
+We will change the table, which is a `data.frame` to a matrix using the function `as.XXXX`.
+
+`mini = as.matrix(head(exprNorm, 3))`
+
+`mini`
+
+`rownames(mini)    # rownames nos regresa los nombres de los renglones`
+
+`for (i in rownames(mini)) { `
+
+`   koMean = mean(mini[i,1:3])`
+
+`   wtMean = mean(mini[i,4:6])`
    
-   print("#############")
-   print(i)
-   print(koMean)
-   print(wtMean)
-}
-             ko1   ko2   ko3   wt1   wt2   wt3
-1416660_at  5.56  5.57  5.67  5.41  5.19  5.43
-1422075_at -0.91 -0.86 -1.20 -0.99 -0.92 -0.92
-1439154_at  3.31  3.23  3.23  3.31  3.18  3.44
+`   print("#############")`
 
-[1] "1416660_at" "1422075_at" "1439154_at"
+`   print(i)`
 
-1] "#############"
-[1] "1416660_at"
-[1] 5.6
-[1] 5.343333
-[1] "#############"
-[1] "1422075_at"
-[1] -0.99
-[1] -0.9433333
-[1] "#############"
-[1] "1439154_at"
-[1] 3.256667
-[1] 3.31
-A pesar de que puede ser "fácil" utilizar un ciclo for el resultado puede ser un poco complicado de acomodar, y es poco eficiente (porque va realizando las instrucciones ciclo por ciclo).
+`   print(koMean)`
 
-Para hacer estos procesos más eficientes, en R existe una serie de funciones de tipo apply que permiten "aplicar" una función sobre muchos datos a la vez. En este caso podemos usarlo así:
-apply(mini[,1:3], 1, mean)
+`   print(wtMean)`
 
-apply(mini[,4:6], 1, mean)
-1416660_at 1422075_at 1439154_at 
-  5.600000  -0.990000   3.256667 
+`}`
 
-1416660_at 1422075_at 1439154_at 
- 5.3433333 -0.9433333  3.3100000 
-Pueden consultar la ayuda de apply, pero básicamente recibe 3 argumentos: una tabla, la dimensión sobre la cual queremos aplicar una función (1 = renglones, 2 = columnas), y finalmente la función.
+> `             ko1   ko2   ko3   wt1   wt2   wt3`
+
+> `1416660_at  5.56  5.57  5.67  5.41  5.19  5.43`
+
+> `1422075_at -0.91 -0.86 -1.20 -0.99 -0.92 -0.92`
+
+> `1439154_at  3.31  3.23  3.23  3.31  3.18  3.44`
 
 
-Ejercicios
-Usando apply, para todos los genes de la tabla completa obtengan el promedio en cada condición.
-Para todos los genes, obtengan un vector que contenga la diferencia (resta) entre el valor promedio de los "ko" y los "wt".
-Obtengan un histograma de este último resultado.
-El histograma debe darles algo por el estilo:
+> `[1] "1416660_at" "1422075_at" "1439154_at"`
+
+> `[1] "#############"`
+
+> ` [1] "1416660_at"`
+
+> `[1] 5.6`
+
+> `[1] 5.343333`
+
+> `[1] "#############"`
+
+> `[1] "1422075_at"`
+
+> `[1] -0.99`
+
+> `[1] -0.9433333`
+
+> `[1] "#############"`
+
+> `[1] "1439154_at"`
+
+> `[1] 3.256667`
+
+> `[1] 3.31`
+
+As is commonly used a `for()` could be "easy" to use but, the result could be difficult to assign to values, and is not so efficient.
+
+To do this processes more efficiently, in R exist some functions with related to `apply()` that allow us to "apply" a function on many elements in one step. In this specific case we can do it this way (feel free to use `?apply` to know more parameters):
 
 
-Esta distribución es lo esperado? Cómo se vería el resultado si usamos la tabla de datos crudos, antes de normalizar?
 
-La solución al último ejercicio podría ser de la siguiente manera (si quieren trabajar con los datos antes de normalizar, cambien exprNorm por expr):
+`apply(mini[,1:3], 1, mean)`
 
-exprKo = exprNorm[,1:3]
-exprWt = exprNorm[,4:6]
-
-koMean = apply(exprKo, 1, mean)
-wtMean = apply(exprWt, 1, mean)
-
-diffMean = koMean - wtMean
-
-hist(diffMean, breaks=50, col="skyblue", main="Diferencias entre KO y WT", xlab="")
-
-Pero son "significativas" las diferencias?
-
-Una pregunta muy importante ahora es que si este resultado, específicamente la magnitud del cambio entre los valores promedio de muestras "ko" y "wt", es verdaderamente lo que nos importa obtener.
-
-Esto puede ser ilustrado mejor con dos ejemplos que están contenidos en los datos. En cada figura se muestra el valor de expresión de un gene y en las líneas horizontales el valor promedio para las "ko" y para las "wt". La flecha indica la magnitud de la diferencia que hemos calculado, y se muestra este número en el título.
+`apply(mini[,4:6], 1, mean)`
 
 
-Claramente el primer gen tiene una magnitud de diferencia (a veces conocido como "fold-change") mayor al del segundo. Sin embargo, cuál resultado nos da mayor confianza y por qué?
+> `1416660_at 1422075_at 1439154_at `
 
-Con este ejemplo se pretende ilustrar la "otra cara de la moneda" de cuando comparamos dos muestras de datos. No podemos enfocarnos solamente en la diferencia, si no tenemos que considerar la variabilidad de los datos. Es por esta razón que es muy mala idea hacer experimentos sin réplicas, pues nunca sabremos si una diferencia observada es reproducible o no. Recordemos que cuando estamos midiendo algo con tres individuos representativos de tipo "wt" y tres individuos de tipo "ko", queremos poder extrapolar nuestros resultados a todos los individuos de estos tipos en la población.
+> `  5.600000  -0.990000   3.256667 `
 
-Podemos explorar el tema un poco más pensando en los siguientes ejemplos:
+>`  1416660_at 1422075_at 1439154_at `
 
+>`  5.3433333 -0.9433333  3.3100000 `
 
-Con lo anterior, probablemente nos quede claro que debemos usar la estadística para decidir qué tan confiable es cada una de las diferencias de expresión que observamos. Es decir, queremos preguntar si las diferencias de expresión pudieron haber ocurrido al azar (hipótesis nula). Si encontramos que la probabilidad de que las diferencias pudieron haber ocurrido al azar es muy baja, rechazámos la hipótesis nula, aceptando la alternativa (que las diferencias son reales).
+We can observe that `apply()` need 3 arguments:
 
+1. A table
 
-La prueba t de Student
+2. Which dimension (1=rows, 2=columns)
 
-Muchos ya habrán oído sobre la prueba t de Student, o inclusive la han usado. Nos permite comparar dos muestras y decidir si sus medias son iguales o no. Esto es justamente lo que queremos hacer en el caso de la expresión de nuestros genes. Las condiciones para poder aplicar esta prueba son que las muestras deben tener una distribución normal. En general esta prueba se ha utilizado bastante para comparar datos de expresión provenientes de microarreglos, y se acepta que este tipo de datos cumplen con los requisitos de la prueba.
+3.The function to `apply `in the data.
 
-Veamos como usarla en R, aprovechando la mini matriz que preparamos anteriormente:
-
-mini[1,1:3]
-mini[1,4:6]
-
-t.test(mini[1,1:3], mini[1,4:6])
- ko1  ko2  ko3 
-5.56 5.57 5.67 
-
- wt1  wt2  wt3 
-5.41 5.19 5.43 
+Now feel powerful. From this moment you will not have to copy + paste in a calculator all the information generated in your projects. As simple as a single line!
 
 
-   Welch Two Sample t-test
 
-data:  mini[1, 1:3] and mini[1, 4:6]
-t = 3.0366, df = 2.8, p-value = 0.06124
-alternative hypothesis: true difference in means is not equal to 0
-95 percent confidence interval:
- -0.02354655  0.53687988
-sample estimates:
-mean of x mean of y 
- 5.600000  5.343333 
-Si quisieramos guardar solamente el p-value del resultado, hay una manera conveniente:
 
-res = t.test(mini[1,1:3], mini[1,4:6])
+### Exercises
+Use apply, to get the average expression by condition, not by gene (6 conditions).
 
-res$p.value
-[1] 0.06123795
-Podemos ver que la prueba calcula un valor de probabilidad (p-value) de 0.06 para la hipótesis nula de que la verdadera diferencia en las medias SI es igual a 0. Entonces? Vamos a creer que el gen realmente está cambiando, o no?
+For all the genes, get a vector that contains the difference between the average value of "ko" and "wt".Creat a histogram.
 
-Continuemos, ya que nos interesa evaluar todos y no solamente el primer gen. Podemos intentar primero con la mini matriz. Qué tal con un ciclo for?
+It might look like this:
 
-mini
 
-for (i in rownames(mini)) {
-   t = t.test(mini[i,1:3], mini[i,4:6])
+![](https://cloud.githubusercontent.com/assets/6867095/7581728/53499e32-f83b-11e4-9e6a-d5e1090567c7.png)
 
-   print(i)
-   print(t$p.value)  # Si queremos el resultado completo, podemos imprimir el valor de 't'
-}
-[1] "1416660_at"
-[1] 0.06123795
-[1] "1422075_at"
-[1] 0.7057916
-[1] "1439154_at"
-[1] 0.5597596
-En este caso vamos a evitar la complejidad de utilizar algo como apply, y veremos cómo calcular todos los p-values (de acuerdo a una prueba de t) para nuestros datos de expresión. Dado que va a hacer 10,000 pruebas, esto se puede demorar un poco.
 
-exprNorm$p.value = 1
+Is this distribution expected? How do we see the result if we use the raw expression data before normalization? We just have to change exprNorm by expr and repeat the process.
 
-for (i in rownames(exprNorm)) {
-   exprNorm[i,"p.value"] = t.test(exprNorm[i,1:3], exprNorm[i,4:6])$p.value
-}
+`exprKo = exprNorm[,1:3]`
 
-head(exprNorm)
-               ko1   ko2   ko3   wt1   wt2   wt3    p.value
-1416660_at    5.56  5.57  5.67  5.41  5.19  5.43 0.06123795
-1422075_at   -0.91 -0.86 -1.20 -0.99 -0.92 -0.92 0.70579158
-1439154_at    3.31  3.23  3.23  3.31  3.18  3.44 0.55975963
-1457741_at   -1.02 -1.00 -1.08 -0.95 -1.26 -1.03 0.66980209
-1455205_a_at  3.82  3.92  4.02  3.80  3.66  3.84 0.12602410
-1451253_at    1.47  1.68  1.84  1.94  1.90  1.98 0.11703935
-Podriamos inclusive guardar los puros p.values con los nombres de los genes, parecido al primer ejercicio que hicimos con edades:
+`exprWt = exprNorm[,4:6]`
 
-pvals = exprNorm$p.value
+`koMean = apply(exprKo, 1, mean)`
 
-names(pvals) = rownames(exprNorm)
+`wtMean = apply(exprWt, 1, mean)`
 
-head(pvals)
-  1416660_at   1422075_at   1439154_at   1457741_at 1455205_a_at   1451253_at 
-  0.06123795   0.70579158   0.55975963   0.66980209   0.12602410   0.11703935 
+`diffMean = koMean - wtMean`
+
+`hist(diffMean, breaks=50, col="skyblue", main="Diferencias entre KO y WT", xlab="")`
+
+So far we have observed the differences, but Are they "significative"?
+
+
+Let's discuss.
+
+One of the main goals in expression analyses are the changes associated with gene expression. However greater changes is not synonym of a more trustable change. We have to consider the variation of values within samples. For this have been developed different statistical methodologies or test.
+
+What we want to get from different statistical test is to know if the data occured by chance (null hypothesis). If we found that the probability to get the difference by chance is to small we will reject the null hypothesis, hence we accept the alternative hypothesis(the differences are real). Today we are going to use a T test or t-Student.
+
+
+### T-test
+
+Many of you have heard about T-test, or even some of you have used it. This test allows to compare two samples and decide if their mean values are equal or not. This is clearly what we want to do when comparing expression values of genes. As all the statistical test we have to assume certain features of the data, this time is that they have a normal distribution. T-test have been used in microarray data.
+
+Let's see how to use it in R. We are going to work first with `mini` table previously made:
+
+`mini[1,1:3]`
+
+`mini[1,4:6]`
+
+`t.test(mini[1,1:3], mini[1,4:6])`
+
+> ` ko1  ko2  ko3 `
+
+> `5.56 5.57 5.67 `
+
+> ` wt1  wt2  wt3 `
+
+> `5.41 5.19 5.43 `
+
+
+
+> `   Welch Two Sample t-test`
+
+> `data:  mini[1, 1:3] and mini[1, 4:6]`
+
+> `t = 3.0366, df = 2.8, p-value = 0.06124`
+
+> `alternative hypothesis: true difference in means is not equal to 0`
+
+> `95 percent confidence interval:`
+
+> ` -0.02354655  0.53687988`
+
+> `sample estimates:`
+
+> `mean of x mean of y `
+
+> ` 5.600000  5.343333 `
+
+The outcome has a lot of information. To know what information have the outcome we can save the result in an object and ask for `names()` associated with the object.
+
+`res = t.test(mini[1,1:3], mini[1,4:6])`
+
+`names(res)`
+
+> `[1] "statistic"   "parameter"   "p.value"     "conf.int"   `
+
+> `[5] "estimate"    "null.value"  "alternative" "method"     `
+
+> `[9] "data.name" `
+
+
+`res$p.value`
+
+> `[1] 0.06123795`
+
+We can see that it gives a p-value of 0.06 for the null hypothesis. This means that the probability to get this difference by chance is .06. Have the expression changed? Really?
+
+Let's continue. We decided to evaluate all the genes and not only the first one. How can we do it? (Use `mini ` matix).
+ 
+With a `for()` cycle?
+
+`mini`
+
+`for (i in rownames(mini)) {`
+
+`   t = t.test(mini[i,1:3], mini[i,4:6])`
+
+`   print(i)`
+
+`   print(t$p.value)  #Just print the 't' value `
+
+`}`
+
+> `[1] "1416660_at"`
+
+> `[1] 0.06123795`
+
+> `[1] "1422075_at"`
+
+> `[1] 0.7057916`
+
+> `[1] "1439154_at"`
+
+> `[1] 0.5597596`
+
+This time we are going avoid using `apply()`. It not always so easy to implement.  We are going to use a `for()`
+
+`exprNorm$p.value = 1 #By recursivity, the table will be filled with 1 in a new column called p.value`
+
+`for (i in rownames(exprNorm)) {`
+
+`   exprNorm[i,"p.value"] = t.test(exprNorm[i,1:3], exprNorm[i,4:6])$p.value`
+
+`}`
+
+
+`head(exprNorm)`
+
+> `               ko1   ko2   ko3   wt1   wt2   wt3    p.value`
+
+> `1416660_at    5.56  5.57  5.67  5.41  5.19  5.43 0.06123795`
+
+> `1422075_at   -0.91 -0.86 -1.20 -0.99 -0.92 -0.92 0.70579158`
+
+> `1439154_at    3.31  3.23  3.23  3.31  3.18  3.44 0.55975963`
+
+> `1457741_at   -1.02 -1.00 -1.08 -0.95 -1.26 -1.03 0.66980209`
+
+> `1455205_a_at  3.82  3.92  4.02  3.80  3.66  3.84 0.12602410`
+
+> `1451253_at    1.47  1.68  1.84  1.94  1.90  1.98 0.11703935`
+
+Or we can save just the p-valued with the name of the genes:
+
+`pvals = exprNorm$p.value`
+
+`names(pvals) = rownames(exprNorm)`
+
+`head(pvals)`
+
+> `  1416660_at   1422075_at   1439154_at   1457741_at 1455205_a_at   1451253_at `
+
+> `  0.06123795   0.70579158   0.55975963   0.66980209   0.12602410   0.11703935 `
 
 Ejercicios:
 Cómo obtienen los pvals más chicos? y los más grandes?
 Cuántos pvals son menores a un umbral, por ejemplo 0.05 o 0.001?
 Cómo interpretan este resultado? Creen que hay algun problema con el análisis hasta ahora?
 
-Simulaciones y datos aleatorios en R
+### Simulations and random data in R
 
-Para entender el problema con el análisis anterior, puede ser más fácil realizar un experimento. Qué tal si en lugar de usar una tabla de valores reales de expresión, simulamos valores aleatorios?
+To understand better the shown analysis, it could be easier to do an experiment. What if we use a table of rando values instead of real expression data?
 
-R tiene una bateria muy grande de funciones para trabajar con esto, pero por ahora solo vamos a usar una de las más sencillas, que nos permite generar números aleatorios de una distribución normal. Pueden consultar su ayuda con ?rnorm.
+R has a lot of function to work with with this. By now we are goin to use one of the most simple. This will generate random values in a normal distribution. Feel free to consul `?rnorm`
 
-rnorm(5)    # si no especificamos parametros, usa mean=0, sd=1)
 
-rnorm(5, mean=10, sd=2)
-[1]  0.3545978 -1.9661450  0.9344630 -0.3965833  1.2821925
+`rnorm(5)    # By default, mean=0, sd=1)`
 
-[1]  9.901565 11.506199 12.854603 10.874258  9.215825
-Ahora generemos una tabla de expresión aleatoria, pero con el mismo número de datos que nuestro experimento:
+`rnorm(5, mean=10, sd=2)`
 
-randExpr = expr
+> `[1]  0.3545978 -1.9661450  0.9344630 -0.3965833  1.2821925`
 
-for (i in 1:ncol(randExpr)) {
-   randExpr[,i] = rnorm(nrow(randExpr), mean=5, sd=1)
-}
+> `[1]  9.901565 11.506199 12.854603 10.874258  9.215825`
 
-boxplot(randExpr, col=rainbow(ncol(randExpr)), main="Random expression")
+Now lets make a table of random expresion with the same number of elements (10,000):
 
-Quizá demasiado simétrico, pero nos sirve. Repitamos ahora todo el ejercicio de obtener p.values para cada uno de los "genes" con expresión aleatoria.
+`randExpr = expr`
 
-randExpr$p.value = 1
+`for (i in 1:ncol(randExpr)) {`
 
-for (i in rownames(randExpr)) {
-   randExpr[i,"p.value"] = t.test(randExpr[i,1:3], randExpr[i,4:6])$p.value
-}
+`   randExpr[,i] = rnorm(nrow(randExpr), mean=5, sd=1)`
 
-randPvals = randExpr$p.value
+`}`
 
-names(randPvals) = rownames(randExpr)
+`boxplot(randExpr, col=rainbow(ncol(randExpr)), main="Random expression")`
 
-head(randPvals)
-  1416660_at   1422075_at   1439154_at   1457741_at 1455205_a_at   1451253_at 
-  0.19576006   0.72234192   0.07783196   0.68217867   0.47030825   0.39960256 
+![](https://cloud.githubusercontent.com/assets/6867095/7582423/322ce450-f842-11e4-8a34-8e44ccf12335.png)
 
-Ejercicios:
-Repitan los ejercicios anteriores, pero ahora con los datos aleatorios.
-Cuántos randPvals encuentran por debajo de 0.1, 0.05, 0.01, 0.001?
-Cómo interpretan estos resultados?
-Antes de desesperar, comparen cuántos p-values, tanto de los datos reales como de los aleatorios encuentran debajo de cada umbral. Hay luz al final del túnel?
+They are too symetric, but thats what we wanted. Now we are going to repeat the exercise to get p.values from these random values saved in `randExpr`.
+
+`randExpr$p.value = 1`
+
+`for (i in rownames(randExpr)) {`
+
+`   randExpr[i,"p.value"] = t.test(randExpr[i,1:3], randExpr[i,4:6])$p.value`
+
+`}`
+
+`randPvals = randExpr$p.value`
+
+`names(randPvals) = rownames(randExpr)`
+
+`head(randPvals)`
+
+> `  1416660_at   1422075_at   1439154_at   1457741_at 1455205_a_at   1451253_at `
+
+> `  0.19576006   0.72234192   0.07783196   0.68217867   0.47030825   0.39960256 `
+
+Exercises:
+
+Explore the p-values generated. Make a histogram and compare the `randPvals `with the `pvals`.
+
+How many randPvals are under 0.01, 0.05, 0.001?
+
+Explain why you found different number of differentially expressed genes between `randPvals `and `pvals`.
