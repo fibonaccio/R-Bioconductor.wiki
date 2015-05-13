@@ -100,98 +100,184 @@ And what about paste it again, but in invers order? Huh?
 
 > `[1] "ing This is a"`
 
-Ejercicios:
+## Exercises:
 
-Cuántas letras "e" contiene texto? (obténganlo de dos maneras diferentes)
+How many characters "e" contains `text`? Do it by two methods.
 
-Manipulación de secuencias con Biostrings
+### Sequences manipulation with Biostrings
 
-Ahora si empecemos a ver que nos ofrece Biostrings. Carguemos el paquete:
+Now we are ready!. Let's work with Biostrings. Load the package:
 
-library(Biostrings)
-Biostrings define una nueva clase de objeto XString, el cual puede ser de tipo BString (cadenas genéricas), DNAString, RNAString o AAString. Veamos como trabajar con un DNAString.
 
-dnaSeq <- DNAString("TTCAGATCTAGTTCGTGTGTGACTGATGATCTGTCACACGTTTTTCTGATCTTCTGACTAGTCGAT")
-dnaSeq
-  66-letter "DNAString" instance
-seq: TTCAGATCTAGTTCGTGTGTGACTGATGATCTGTCACACGTTTTTCTGATCTTCTGACTAGTCGAT
-Podemos accesar a parte de la secuencia utilizando [ ]:
+`library(Biostrings)`
 
-dnaSeq[4]
-dnaSeq[4:10]
-  1-letter "DNAString" instance
-seq: A
+Biostrings defines a new class of object called `XString`, which can be of the type BString (generic strings), `DNAString`, `RNAString` o `AAString`. We are going to work with `DNAString`.
 
-  7-letter "DNAString" instance
-seq: AGATCTA
-(aunque para secuencias muy grandes, el autor de Biostrings recomienda usar la función substr que se encuentra optimizada para estas operaciones)
+`dnaSeq <- DNAString("TTCAGATCTAGTTCGTGTGTGACTGATGATCTGTCACACGTTTTTCTGATCTTCTGACTAGTCGAT")`
 
-Existen muchas funciones definidas (o re-definidas) para trabajar con objetos tipo Xstring:
+`dnaSeq`
 
-length(dnaSeq)
-reverseComplement(dnaSeq)
-alphabetFrequency(dnaSeq)
-[1] 66
+> `  66-letter "DNAString" instance`
 
- 66-letter "DNAString" instance
-seq: ATCGACTAGTCAGAAGATCAGAAAAACGTGTGACAGATCATCAGTCACACACGAACTAGATCTGAA
+> `seq: TTCAGATCTAGTTCGTGTGTGACTGATGATCTGTCACACGTTTTTCTGATCTTCTGACTAGTCGAT`
 
- A  C  G  T  M  R  W  S  Y  K  V  H  D  B  N  -  + 
-12 13 14 27  0  0  0  0  0  0  0  0  0  0  0  0  0 
-También podemos leer archivos fasta, directamente generando el objecto apropiado:
+Podemos accesar a parte de la secuencia utilizando `[ ]`:
 
-faFile  <- system.file("extdata", "someORF.fa", package="Biostrings")
-dnaSeqs <- readDNAStringSet(faFile,"fasta")
-dnaSeqs
-  A DNAStringSet instance of length 7
-    width seq                                               names               
-[1]  5573 ACTTGTAAATATATCTTTTATTT...CTTATCGACCTTATTGTTGATAT YAL001C TFC3 SGDI...
-[2]  5825 TTCCAAGGCCGATGAATTCGACT...AGTAAATTTTTTTCTATTCTCTT YAL002W VPS8 SGDI...
-[3]  2987 CTTCATGTCAGCCTGCACTTCTG...TGGTACTCATGTAGCTGCCTCAT YAL003W EFB1 SGDI...
-[4]  3929 CACTCATATCGGGGGTCTTACTT...TGTCCCGAAACACGAAAAAGTAC YAL005C SSA1 SGDI...
-[5]  2648 AGAGAAAGAGTTTCACTTCTTGA...ATATAATTTATGTGTGAACATAG YAL007C ERP2 SGDI...
-[6]  2597 GTGTCCGGGCCTCGCAGGCGTTC...AAGTTTTGGCAGAATGTACTTTT YAL008W FUN14 SGD...
-[7]  2780 CAAGATAATGTCAAAGTTAGTGG...GCTAAGGAAGAAAAAAAAATCAC YAL009W SPO7 SGDI...
-Un DNAStringSet es simplement una colección de objetos DNAString. Algunas funciones básicas para manipularlas son:
+`dnaSeq[4]`
 
-length(dnaSeqs)
-width(dnaSeqs) # equivalente a nchar(dnaSeqs)
-names(dnaSeqs)
-[1] 7
+`dnaSeq[4:10]`
 
-[1] 5573 5825 2987 3929 2648 2597 2780
+> `  1-letter "DNAString" instance`
 
-[1] "YAL001C TFC3 SGDID:S0000001, Chr I from 152168-146596, reverse complement, Verified ORF"
-[2] "YAL002W VPS8 SGDID:S0000002, Chr I from 142709-148533, Verified ORF"                    
-[3] "YAL003W EFB1 SGDID:S0000003, Chr I from 141176-144162, Verified ORF"                    
-[4] "YAL005C SSA1 SGDID:S0000004, Chr I from 142433-138505, reverse complement, Verified ORF"
-[5] "YAL007C ERP2 SGDID:S0000005, Chr I from 139347-136700, reverse complement, Verified ORF"
-[6] "YAL008W FUN14 SGDID:S0000006, Chr I from 135916-138512, Verified ORF"                   
-[7] "YAL009W SPO7 SGDID:S0000007, Chr I from 134856-137635, Verified ORF"     
-dinucleotideFrequency(dnaSeqs)
-      AA  AC  AG  AT  CA  CC  CG  CT  GA  GC  GG  GT  TA  TC  TG  TT
-[1,] 802 266 370 524 317 147 145 290 405 182 223 259 437 304 331 570
-[2,] 688 320 325 555 362 225 147 350 382 184 221 268 456 355 362 624
-[3,] 361 179 162 244 187 119  94 187 194 108  93 135 204 180 181 358
-[4,] 488 209 255 292 247 146 115 226 283 129 170 224 226 250 266 402
-...
-narrow(dnaSeqs,1,100)
-  A DNAStringSet instance of length 7
-    width seq                                               names               
-[1]   100 ACTTGTAAATATATCTTTTATTT...CTCATGTAATAAAAGGTAACTAA YAL001C TFC3 SGDI...
-[2]   100 TTCCAAGGCCGATGAATTCGACT...ATTTATTCGGTTCCGACGATGAA YAL002W VPS8 SGDI...
-[3]   100 CTTCATGTCAGCCTGCACTTCTG...GATTCATAGCAGCTTGATTCTTA YAL003W EFB1 SGDI...
-[4]   100 CACTCATATCGGGGGTCTTACTT...AAGTAATCATTATTAGTTAACTT YAL005C SSA1 SGDI...
-[5]   100 AGAGAAAGAGTTTCACTTCTTGA...AAAAAAAATTATTCGGGGCGAGC YAL007C ERP2 SGDI...
-[6]   100 GTGTCCGGGCCTCGCAGGCGTTC...AGCATCGATGATTTTCAGGAATT YAL008W FUN14 SGD...
-[7]   100 CAAGATAATGTCAAAGTTAGTGG...GCTTAAACTTACTAACCCTAACC YAL009W SPO7 SGDI...
+> `seq: A`
+
+> `  7-letter "DNAString" instance`
+
+> `seq: AGATCTA`
+
+For bigger sequences the function `substr` is better.
+
+There are multiple "re-defined" functions to work with `Xstrings`:
+
+`length(dnaSeq)`
+
+`reverseComplement(dnaSeq)`
+
+`alphabetFrequency(dnaSeq)`
+
+> `[1] 66`
+
+> ` 66-letter "DNAString" instance`
+
+> `seq: ATCGACTAGTCAGAAGATCAGAAAAACGTGTGACAGATCATCAGTCACACACGAACTAGATCTGAA`
+
+> ` A  C  G  T  M  R  W  S  Y  K  V  H  D  B  N  -  + `
+
+> `12 13 14 27  0  0  0  0  0  0  0  0  0  0  0  0  0 `
+
+We can read files in fasta, using the correct parameters.
+
+`dnaSeqs <- readDNAStringSet("Fasta.fna",format = "fasta")`
+
+`dnaSeqs`
+
+> `  A DNAStringSet instance of length 49`
+> 
+> `     width seq                                        names               `
+> ` [1]   926 GACAACAAGTCGACCGACAA...AGATGATTTCTTTTTTTTT contig00002__gene...`
+
+> ` [2]   882 GGCTCCGGGAATCCTTGTGT...CGTTCAGCACTATACCCGC contig00005__gene...`
+
+> ` [3]  1073 GCTGGTTGAGGCCTTCTTGA...TAACAACACAATAATTGAG contig00009__gene...`
+
+> ` [4]   724 CCGAGCACGCTGGCGACGTT...TATATATCGAAGAGCGAGG contig00014__gene...`
+
+> ` [5]  1933 TTTTTTGCATAATTACTTAT...AAAGGAAACAAGACGGGTG contig00028__gene...`
+
+> ` ...   ... ...`
+
+> `[45]   611 TCTTATTTGAGGGGAATGAA...AGGGTTCATGCCCTTTTGT contig00433__gene...`
+
+> `[46]  1351 CACCTGTGTAGTCAACTTTC...CTATCTGCCGGGCGTTCAA contig00518__gene...`
+
+> `[47]   656 GCCCGGCACTTCAACGGATC...CAAGGACTACGACGGTACC contig00520__gene...`
+
+> `[48]   661 CCCACCGTTCTCTCCAACGC...AGACGAAAAAAAAACCACC contig00521__gene...`
+
+> `[49]   607 TCCTTCTTCGCCAAATCTCG...ATGAGCTTCATGCTCGGAT contig00527__gene...`
+
+A DNAStringSet is a collection of DNAString objects. Some functions can manipulate this data:
+
+`length(dnaSeqs)`
+
+`width(dnaSeqs)` # Like nchar for dnaSeqs
+
+`names(dnaSeqs)`
+[1] 49
+
+> `[1]  926  882 1073  724 1933  892  645 2024 1652 1019 1942 1988 1139  866`
+
+> `[15] 1478  830  883 1963  560  900  589  606  650  522  969 1654 2152  535`
+
+> `[29]  541 1849  603  508 1060  576  600  754 1137  588  567  690  626  970`
+
+> `[43]  908 1561  611 1351  656  661  607`
+
+> ` [1] "contig00002__gene=isogroup00001__length=926__" `
+
+> ` [2] "contig00005__gene=isogroup00001__length=882__" `
+
+> ` [3] "contig00009__gene=isogroup00001__length=1073__"`
+
+> ` [4] "contig00014__gene=isogroup00001__length=724__" `
+
+> ` [5] "contig00028__gene=isogroup00001__length=1933__"`
+
+> ` [6] "contig00031__gene=isogroup00001__length=892__" `
+
+> ` ...`
+  
+`dinucleotideFrequency(dnaSeqs)`
+
+> `       AA  AC  AG  AT  CA  CC  CG  CT  GA  GC  GG  GT TA  TC  TG  TT`
+
+> ` [1,]  78  55  91  56  58  47  61  39 118  64  51  27 26  39  56  59`
+
+> ` [2,]  50  51  44  42  66  82  71  57  45  60  44  60 26  84  49  50`
+
+> ` [3,]  82  90  61  54  99  75  59  84  61  70  42  33 45  82  44  91`
+
+> ` [4,]  47  32  63  38  44  41  52  27  66  61  81  41 23  29  54  24`
+
+> ` [5,] 177  97 161 145 153 100  95  85 157 132 115  90 93 104 124 104`
+
+> ` [6,]  91  61  60  47  72  46  49  63  60  67  40  37 36  55  56  51`
+
+> ` [7,]  25  31  30  25  44  60  46  71  30  63  41  19 12  66  36  45`
+
+> ` ...`
+
+`narrow(dnaSeqs,1,100)`
+
+> `  A DNAStringSet instance of length 49`
+
+> `     width seq                                        names       
+        `
+> ` [1]   100 GACAACAAGTCGACCGACAA...ATTCACGAGATGAAGAATA contig00002__gene...`
+
+> ` [2]   100 GGCTCCGGGAATCCTTGTGT...AAAATGGCTCGCCGTCCTG contig00005__gene...`
+
+> ` [3]   100 GCTGGTTGAGGCCTTCTTGA...ACACCGCTATCAATTCCTA contig00009__gene...`
+
+> ` [4]   100 CCGAGCACGCTGGCGACGTT...GAGATCCAGAAGCCACCGT contig00014__gene...`
+
+> ` [5]   100 TTTTTTGCATAATTACTTAT...TCGATAACATCAACGCGTT contig00028__gene...`
+
+> ` ...   ... ...`
+
+> `[45]   100 TCTTATTTGAGGGGAATGAA...GAGAATTCACCCAGGTAGT contig00433__gene...`
+
+> `[46]   100 CACCTGTGTAGTCAACTTTC...AGGGCCGATTAAACGCAGC contig00518__gene...`
+
+> `[47]   100 GCCCGGCACTTCAACGGATC...CGCTAGGCTCCTCTGCGTC contig00520__gene...`
+
+> `[48]   100 CCCACCGTTCTCTCCAACGC...GTTGAGGGTCTCATGACCA contig00521__gene...`
+
+> `[49]   100 TCCTTCTTCGCCAAATCTCG...TACAGCGTCCCAGGGTTAG contig00527__gene...`
+
+
+
+
 Y al final siempre podemos accesar a la secuencia como una cadena de texto normal:
 
-as.character(dnaSeqs[[1]][1:50])
-[1] "ACTTGTAAATATATCTTTTATTTTCCGAGAGGAAAAAGTTTCAAAAAAAA"
+`as.character(dnaSeqs[[1]][1:50])`
 
-Ejercicios:
+> `[1] "GACAACAAGTCGACCGACAAGCAGTCAGAGAGTAAGCCGTCAGCCAAGAA"`
 
-Cuántas secuencias miden más de 5000?
-Cuál es el %GC de la secuencia más corta? (tip: ?alphabetFrequency)
-Muestra la frecuencia de nucleótidos de todas las secuencias gráficamente (barplot)
+## Exercises:
+
+How many sequences are have more than 1000 characters?
+
+Which is the %GC of the shortest sequence? (?alphabetFrequency)
+
+Show the frequency of all nucleotide for the 10 largest sequences (barplot)
