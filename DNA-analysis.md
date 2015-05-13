@@ -50,7 +50,7 @@ Also we can search the positions of a regular expression:
 
 > `[1] TRUE`
 
-You might be asking yourself about the meaning of [[1]. Well this is how R represents lists, this is the first element of a list. The function `gregexpr()` returns a list because it can look for characters in arrays. Just for the exercise of learning please type:
+You might be asking yourself about the meaning of [[1]]. Well this is how R represents lists, this is the first element of a list. The function `gregexpr()` returns a list because it can look for characters in arrays. Just for the exercise of learning please type:
 
 `Other_text=c("This is text","This also is text")`
 
@@ -84,7 +84,7 @@ You might be asking yourself about the meaning of [[1]. Well this is how R repre
 
 This time it returns two elements with the characters found.
 
-Also we can delete part of the string and split them when it is deleted-
+Also we can delete part of the string and split them when it is deleted.
 
 `words <-  strsplit(text," str")`
 
@@ -102,7 +102,7 @@ And what about paste it again, but in invers order? Huh?
 
 ## Exercises:
 
-How many characters "e" contains `text`? Do it by two methods.
+How many characters "i" contains `text`? Do it by two methods.
 
 ### Sequences manipulation with Biostrings
 
