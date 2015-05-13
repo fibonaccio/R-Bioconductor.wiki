@@ -190,7 +190,7 @@ A DNAStringSet is a collection of DNAString objects. Some functions can manipula
 
 `length(dnaSeqs)`
 
-`width(dnaSeqs)` # Like nchar for dnaSeqs
+`width(dnaSeqs) # Like nchar for dnaSeqs`
 
 `names(dnaSeqs)`
 [1] 49
@@ -274,10 +274,24 @@ Y al final siempre podemos accesar a la secuencia como una cadena de texto norma
 
 > `[1] "GACAACAAGTCGACCGACAAGCAGTCAGAGAGTAAGCCGTCAGCCAAGAA"`
 
-## Exercises:
+###  Exercises:
 
 How many sequences are have more than 1000 characters?
 
 Which is the %GC of the shortest sequence? (?alphabetFrequency)
 
 Show the frequency of all nucleotide for the 10 largest sequences (barplot)
+
+
+##  Write a fasta file from Biostrings.
+
+Sometimes after sequences manipulation we want to write a fasta file for further analysis. For the purpose of the exercise, let's ask how to write the first 10 nucleotides of `dnaSeqs` and write it in a fasta file.
+
+
+`ToFastadnaSeqs = narrow(dnaSeqs,1,10)`
+
+writeXStringSet(x = ToFastadnaSeqs , filepath = "./Nucleotides10.DNASeqs.fas", format = "fasta")
+
+
+###  Exercises:
+
