@@ -158,7 +158,7 @@ There are multiple "re-defined" functions to work with `Xstrings`:
 We can read files in fasta, using the correct parameters.
 
 `dnaSeqs <- readDNAStringSet("Fasta.fna",format = "fasta")`
-
+https://www.dropbox.com/s/dva2gh7ttjj3gzf/Fasta.fna?dl=0
 `dnaSeqs`
 
 > `  A DNAStringSet instance of length 49`
@@ -294,4 +294,3 @@ writeXStringSet(x = ToFastadnaSeqs , filepath = "./Nucleotides10.DNASeqs.fas", f
 
 
 ###  Exercises:
-
