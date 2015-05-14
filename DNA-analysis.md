@@ -50,7 +50,7 @@ Also we can search the positions of a regular expression:
 
 > `[1] TRUE`
 
-You might be asking yourself about the meaning of [[1]]. Well this is how R represents lists, this is the first element of a list. The function `gregexpr()` returns a list because it can look for characters in arrays. Just for the exercise of learning please type:
+You might be asking yourself about the meaning of `[[1]]`. Well this is how R represents lists, this is the first element of a list. The function `gregexpr()` returns a list because it can look for characters in arrays. Just for the exercise of learning please type:
 
 `Other_text=c("This is text","This also is text")`
 
@@ -155,10 +155,10 @@ There are multiple "re-defined" functions to work with `Xstrings`:
 
 > `12 13 14 27  0  0  0  0  0  0  0  0  0  0  0  0  0 `
 
-We can read files in fasta, using the correct parameters.
+We can read [fasta files](https://www.dropbox.com/s/dva2gh7ttjj3gzf/Fasta.fna?dl=0), using the correct parameters.
 
 `dnaSeqs <- readDNAStringSet("Fasta.fna",format = "fasta")`
-https://www.dropbox.com/s/dva2gh7ttjj3gzf/Fasta.fna?dl=0
+
 `dnaSeqs`
 
 > `  A DNAStringSet instance of length 49`
@@ -291,6 +291,3 @@ Sometimes after sequences manipulation we want to write a fasta file for further
 `ToFastadnaSeqs = narrow(dnaSeqs,1,10)`
 
 writeXStringSet(x = ToFastadnaSeqs , filepath = "./Nucleotides10.DNASeqs.fas", format = "fasta")
-
-
-###  Exercises:
