@@ -1,4 +1,4 @@
-# Working on Genomic
+# Working on Genomics
 
 
 Genomic annotation of data mapped to a human genome.
