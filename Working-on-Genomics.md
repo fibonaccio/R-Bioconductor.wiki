@@ -100,7 +100,7 @@ To get more details, please see the _vignette_ of IRanges `(openVignette(package
 
 ## Getting the genome annotation.
 
-First, we have to get the information about the elements to analyse in a genome. In this case we will work justo with known genes of the Human Genome. For all these elements in the genome we have to know the coordinates in the genome and what is the strand. It will be very useful to know what kind of elements are, i.e. if they are proteins, lncRNA, sRNA, etc.
+First, we have to get the information about the elements to analyse in a genome. In this case we will work just with known genes of the Human Genome. For all these elements in the genome we have to know the coordinates in the genome and what is the strand. It will be very useful to know what kind of elements are, i.e. if they are proteins, lncRNA, sRNA, etc.
 
 There are many ways to get this kind of information. In this case we can download this information from [_Ensembl_](http://www.ensembl.org/index.html) from a GTF (Gene Transfer Format) file where all the genome annotation is written. For any other organism you can use a GTF and work with this doing it the same way.
 
