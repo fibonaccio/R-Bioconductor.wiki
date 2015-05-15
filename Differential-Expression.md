@@ -120,6 +120,7 @@ Once the data has everything to fit the GLM.
 
 > ` [9] "prior.df"           "span"               "tagwise.dispersion"`
 
+GLM uses contrasts to know the comparisons to make. This is a substractive model to represent the comparisons.
 
     mDGEDiff.contrasts <- makeContrasts(
 
@@ -144,14 +145,16 @@ Now the real analysis
 
 `cutoffLFC=0`
 
+
+
 `WholeDgeGenes<-NULL;topTab<-NULL;dgeGenes<-NULL;lrt<-NULL`
 
     for(i in 1:ncol(mDGEDiff.contrasts))
     {
     
-      lrt <- glmLRT(fit, contrast=mDGEDiff.contrasts[,colnames(mDGEDiff.contrasts)[i]])
+      lrt <- glmLRT(fit, contrast=mDGEDiff.contrasts[,colnames(mDGEDiff.contrasts)[i]]) # This is the Diff. Expr. Analysis.
 
-      topTab=topTags(lrt, n=Inf)$table
+      topTab=topTags(lrt, n=Inf)$table # We take 
 
       # dgeGenes = rownames(topTab)[topTab$FDR < cutoffFDR & abs (topTab$logFC)>cutoffLFC] 
   
@@ -160,7 +163,11 @@ Now the real analysis
       WholeDgeGenes = append(WholeDgeGenes,rownames(topTab)[topTab$FDR < cutoffFDR & abs (topTab$logFC)>cutoffLFC]  )
     }
 
+We got the total number of Diff. Expr. Genes.
+
 `UniqueDEG<-unique(WholeDgeGenes)`
+
+Let's put all the DIff. Exp Genes in a table to manipulate.
 
 `DEGMatrixLFC<-matrix(0,length(UniqueDEG),ncol(mDGEDiff.contrasts))`
 
@@ -174,6 +181,8 @@ Now the real analysis
 
 `rownames(DEGMatrixFDR)<-UniqueDEG`
   
+Now we repeat the procees, but we are going to save the information in a data.frame that contains just Diff. Expr. Genes among samples.
+
 `WholeDgeGenes<-NULL;topTab<-NULL;dgeGenes<-NULL;lrt<-NULL`
 
     for(i in 1:ncol(mDGEDiff.contrasts))
@@ -190,6 +199,7 @@ Now the real analysis
 
   }
 
+Now we are going to separate the activated and repressed genes.
 
 `DEGListPos<-as.list(colnames(DEGMatrixFDR))`
 
@@ -200,6 +210,8 @@ Now the real analysis
 `DEGListNegTimeLapse<-as.list(colnames(DEGMatrixLFC))`
 
 `DEGNegGenes<-NULL`
+
+We will select a LFC bigger than one. (2 fold)
 
     for(i in 1:ncol(DEGMatrixFDR))
 
@@ -215,13 +227,18 @@ Now the real analysis
 
     }
 
+
 `names(DEGListPosTimeLapse)<-colnames(DEGMatrixLFC)`
 
 `names(DEGListNegTimeLapse)<-colnames(DEGMatrixLFC)`
 
+Let's count the number of genes repressed and activated in all samples.
+
 `GenesUpReg=unlist(lapply(DEGListPosTimeLapse,length))`
 
 `GenesDwnReg=unlist(lapply(DEGListNegTimeLapse,length))`
+
+And plot it!
 
 `plot(x=rep(1:5,2),y=c(GenesUpReg,GenesDwnReg),col=c(rep(1,5),rep(2,5)),pch=19)`
 
