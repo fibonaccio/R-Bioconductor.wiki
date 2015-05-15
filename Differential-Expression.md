@@ -250,7 +250,7 @@ Let's count the number of genes repressed and activated in all samples.
 
 And plot it!
 
-`plot(x=rep(1:5,2),y=c(GenesUpReg,GenesDwnReg),col=c(rep(1,5),rep(2,5)),pch=19)`
+`plot(x=rep(1:5,2),y=c(GenesUpReg,GenesDwnReg),col=c(rep(4,5),rep(2,5)),pch=19)`
 
 
 ![](https://cloud.githubusercontent.com/assets/6867095/7661300/42c907b4-fb06-11e4-8dae-4a795550fe57.png)
