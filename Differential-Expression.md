@@ -207,7 +207,7 @@ Now we repeat the procees, but we are going to save the information in a data.fr
    
       DEGMatrixFDR[,colnames(mDGEDiff.contrasts)[i]]<-topTab[UniqueDEG,]$FDR
 
-  }
+     }
 
 Now we are going to separate the activated and repressed genes.
 
