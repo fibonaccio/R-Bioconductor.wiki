@@ -100,7 +100,7 @@ Now that we have the
 We calculate the Normalizaton Factors.
 
 
-`DGEDiff = calcNormFactors(y)`
+`DGEDiff = calcNormFactors(DGEDiff)`
 
 The common dispersion.
 
