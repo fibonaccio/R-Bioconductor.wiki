@@ -211,11 +211,11 @@ Now the real analysis
 
 `names(DEGListNegTimeLapse)<-colnames(DEGMatrixLFC)`
 
-GenesUpReg=unlist(lapply(DEGListPosTimeLapse,length))
+`GenesUpReg=unlist(lapply(DEGListPosTimeLapse,length))`
 
-GenesDwnReg=unlist(lapply(DEGListNegTimeLapse,length))
+`GenesDwnReg=unlist(lapply(DEGListNegTimeLapse,length))`
 
-plot(x=rep(1:5,2),y=c(GenesUpReg,GenesDwnReg),col=c(rep(1,5),rep(2,5)),pch=19)
+`plot(x=rep(1:5,2),y=c(GenesUpReg,GenesDwnReg),col=c(rep(1,5),rep(2,5)),pch=19)`
 
 
 ![](https://cloud.githubusercontent.com/assets/6867095/7661300/42c907b4-fb06-11e4-8dae-4a795550fe57.png)
