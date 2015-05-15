@@ -10,7 +10,7 @@ This method can takes care of multiple factors by fitting the GLMs with a design
 
 To start to work please click, and go to dropbox and download the [table] (https://www.dropbox.com/s/1rbn89i0o2i8q7i/GeneCountsToDiffExpr.txt?dl=0) and save it in your current working directory.
 
-library("edgeR")
+`library("edgeR")`
 
 First, we have to take a look to know what we have.
 
