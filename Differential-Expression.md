@@ -45,6 +45,12 @@ And the specification of columns
 
 `colnames(targets)<-c("Sample","Treat","Time")`
 
+`Group <- factor(paste(targets$Treat,targets$Time,sep="."))`
+
+`design <- model.matrix(~0+Group)`
+
+`colnames(design) <- levels(Group)`
+
 In edgeR we work with a data class called DGEList:
 
 `DGEDiff<- DGEList(counts=Counts,group=Group)`
