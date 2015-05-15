@@ -15,7 +15,7 @@ The intention of this course is to get the basic knowledge to get involved in [R
 | Tuesday      | R back to Basis    |   [Basic work on R](https://github.com/fibonaccio/R-Bioconductor/wiki/Basic-work-on-R) |
 | Wendnesday |   R Bioconductor    |  [DNA analysis](https://github.com/fibonaccio/R-Bioconductor/wiki/DNA-analysis)|
 | Thursday |  [Sequencing](https://github.com/fibonaccio/R-Bioconductor/wiki/Sequencing)  |  [Working on Genomics ] (https://github.com/fibonaccio/R-Bioconductor/wiki/Working-on-Genomics)|
-| Friday | Transcriptomics    |   Differential Expression |
+| Friday | Transcriptomics    |   [Differential Expression] (https://github.com/fibonaccio/R-Bioconductor/wiki/Differential-Expression) |
 
 ###
 
