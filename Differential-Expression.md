@@ -132,13 +132,15 @@ GLM uses contrasts to know the comparisons to make. This is a substractive model
 
     mDGEDiff.contrasts <- makeContrasts(
 
-    BLP.3vs30 = BLP.3h-BLP.30m,
+    BLPvsDark.30m = BLP.30m-Dark.36h,
 
-    BLP.6vs3 = BLP.6h-BLP.3h,
+    BLPvsDark.3h = BLP.3h-Dark.36h,
 
-    BLP.12vs6 = BLP.12h-BLP.6h,
-  
-    BLP.24vs12 = BLP.24h-BLP.12h,
+    BLPvsDark.6h = BLP.6h-Dark.36h,
+
+    BLPvsDark.12h = BLP.12h-Dark.36h,
+
+    BLPvsDark.24h = BLP.24h-Dark.36h,
   
     levels=design)
 
