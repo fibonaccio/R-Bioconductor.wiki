@@ -89,12 +89,20 @@ Now that we have the
 
 ![](https://cloud.githubusercontent.com/assets/6867095/7660824/6675780e-fb02-11e4-8ea7-6d357637f7fd.png)
 
+We calculate the Normalizaton Factors.
+
 
 `DGEDiff = calcNormFactors(y)`
 
+The common dispersion.
+
 `DGEDiff <- estimateGLMCommonDisp(DGEDiff,design)`
 
+The common dispersion of genes among samples that depends on the abundance.
+
 `DGEDiff <- estimateGLMTrendedDisp(DGEDiff,design)`
+
+The dispersion of each gene.
 
 `DGEDiff <- estimateGLMTagwiseDisp(DGEDiff,design)`
 
